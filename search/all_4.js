@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['data_0',['DATA',['../test__pr28_8cpp.html#ab8ac4d0f3c83dd01e389b5b1c55376c3',1,'test_pr28.cpp']]],
+  ['data_0',['DATA',['../test__host_8cpp.html#ab8ac4d0f3c83dd01e389b5b1c55376c3',1,'test_host.cpp']]],
   ['debugprintsignature_1',['debugPrintSignature',['../classCryptnoxWallet.html#a09ae01d0438dc615ebc0ff23e2fb6b64',1,'CryptnoxWallet']]],
   ['dec_2',['DEC',['../platform__compat_8h.html#afe38ec6126e35e40049e27fdf4586ba5',1,'platform_compat.h']]],
   ['decodeaddress_3',['decodeAddress',['../classCW__Tron.html#a22962531930f783f3f3842b62abbcb14',1,'CW_Tron']]],
@@ -14,11 +14,13 @@ var searchData=
   ['der_5ftag_5fbit_5fstring_11',['DER_TAG_BIT_STRING',['../CW__SecureChannel_8cpp.html#ac1cbcbc9c291e0104fd58e4cb20a861c',1,'CW_SecureChannel.cpp']]],
   ['der_5ftag_5fctx0_12',['DER_TAG_CTX0',['../CW__SecureChannel_8cpp.html#a4237368e5d1e72ea643be62209e9f027',1,'CW_SecureChannel.cpp']]],
   ['der_5ftag_5fsequence_13',['DER_TAG_SEQUENCE',['../CW__SecureChannel_8cpp.html#a0d9d9957eb72fe5128f636b20ca7dad9',1,'CW_SecureChannel.cpp']]],
-  ['derivepath_14',['derivePath',['../structCW__SignRequest.html#ab1205bbd93729d6f6a3e3ef4ce1e09cd',1,'CW_SignRequest']]],
-  ['derivepathlength_15',['derivePathLength',['../structCW__SignRequest.html#a6454fa5a9d55d1a2e2450a00425a42ac',1,'CW_SignRequest']]],
-  ['derreadlength_16',['derReadLength',['../CW__SecureChannel_8cpp.html#acdd54e4da856f1f72ecab50c0dcdd980',1,'CW_SecureChannel.cpp']]],
-  ['derskipfield_17',['derSkipField',['../CW__SecureChannel_8cpp.html#a094702c16ed427969d63c68bf8ece2d1',1,'CW_SecureChannel.cpp']]],
-  ['derwalkmfcert_18',['derWalkMfCert',['../CW__SecureChannel_8cpp.html#a09eb00e9790709b7ca33c49b28be30c7',1,'CW_SecureChannel.cpp']]],
-  ['disconnect_19',['disconnect',['../classCryptnoxWallet.html#a5e52a31fba0f21862e588e1546ad1898',1,'CryptnoxWallet']]],
-  ['documentation_20',['Documentation',['../index.html#autotoc_md12',1,'']]]
+  ['derintto32_14',['derIntTo32',['../CW__SecureChannel_8cpp.html#a913796073656ed768b0db4074cae09cd',1,'CW_SecureChannel.cpp']]],
+  ['derivepath_15',['derivePath',['../structCW__SignRequest.html#ab1205bbd93729d6f6a3e3ef4ce1e09cd',1,'CW_SignRequest']]],
+  ['derivepathlength_16',['derivePathLength',['../structCW__SignRequest.html#a6454fa5a9d55d1a2e2450a00425a42ac',1,'CW_SignRequest']]],
+  ['derreadlength_17',['derReadLength',['../CW__SecureChannel_8cpp.html#acdd54e4da856f1f72ecab50c0dcdd980',1,'CW_SecureChannel.cpp']]],
+  ['derskipfield_18',['derSkipField',['../CW__SecureChannel_8cpp.html#a094702c16ed427969d63c68bf8ece2d1',1,'CW_SecureChannel.cpp']]],
+  ['derwalkmfcert_19',['derWalkMfCert',['../CW__SecureChannel_8cpp.html#a09eb00e9790709b7ca33c49b28be30c7',1,'CW_SecureChannel.cpp']]],
+  ['digest_20',['DIGEST',['../test__host_8cpp.html#a90b1ef13b28746db26931cbd1666c30e',1,'test_host.cpp']]],
+  ['disconnect_21',['disconnect',['../classCryptnoxWallet.html#a5e52a31fba0f21862e588e1546ad1898',1,'CryptnoxWallet']]],
+  ['documentation_22',['Documentation',['../index.html#autotoc_md12',1,'']]]
 ];

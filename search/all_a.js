@@ -9,5 +9,7 @@ var searchData=
   ['keccak_5frot_6',['KECCAK_ROT',['../CW__Tron_8cpp.html#a56e59f665d8db2f45f189b0e262647e7',1,'CW_Tron.cpp']]],
   ['keccak_5frounds_7',['KECCAK_ROUNDS',['../CW__Tron_8cpp.html#aaf66c2daa0f1fe906b80b79969f67424',1,'CW_Tron.cpp']]],
   ['keccak_5fstate_5flanes_8',['KECCAK_STATE_LANES',['../CW__Tron_8cpp.html#ab638fdd6353b6c94e60fb3568e7accb1',1,'CW_Tron.cpp']]],
-  ['keytype_9',['keyType',['../structCW__SignRequest.html#aa43fe32473403cb51580f80629bcc32a',1,'CW_SignRequest']]]
+  ['kenc_9',['KENC',['../test__host_8cpp.html#a02ec532f0509c976769964657382efde',1,'test_host.cpp']]],
+  ['keytype_10',['keyType',['../structCW__SignRequest.html#aa43fe32473403cb51580f80629bcc32a',1,'CW_SignRequest']]],
+  ['kmac_11',['KMAC',['../test__host_8cpp.html#a2e5a11576ac020bdefdc2dddcbc8c31a',1,'test_host.cpp']]]
 ];

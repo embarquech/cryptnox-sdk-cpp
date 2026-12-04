@@ -12,6 +12,7 @@ var classCW__SecureChannel =
     [ "getCardCertificate", "classCW__SecureChannel.html#a72983a22674a33744054095eb7e9d3f9", null ],
     [ "getManufacturerCertificate", "classCW__SecureChannel.html#af4e64bd9c3acd51472c5e4cd5fccb1f2", null ],
     [ "inListPassiveTarget", "classCW__SecureChannel.html#a2771258b760d6b1f4b4ba1bd56efa282", null ],
+    [ "lastCardSw", "classCW__SecureChannel.html#aa7f70c7b9ae7ed1edb5fbfea65fd0b1c", null ],
     [ "macIvForCounter", "classCW__SecureChannel.html#ab383c509c399c2eaf093c1afacb51136", null ],
     [ "mutuallyAuthenticate", "classCW__SecureChannel.html#a2561fd15dadb9c6cef938e344e645c22", null ],
     [ "openSecureChannel", "classCW__SecureChannel.html#a1e8132bd74fe103ee41ab6c0e449b446", null ],
@@ -27,6 +28,8 @@ var classCW__SecureChannel =
     [ "_cachedMfCertLen", "classCW__SecureChannel.html#a740f78dd7b634d1c4f1c707e3d463473", null ],
     [ "_crypto", "classCW__SecureChannel.html#aac4780f24c18f75e7b1b304fe2445178", null ],
     [ "_driver", "classCW__SecureChannel.html#a208b2d0ab6c3ba1a41b2b281719a8fb3", null ],
+    [ "_haveNonce", "classCW__SecureChannel.html#a2831d1902f4a1f8093939359b10ba673", null ],
+    [ "_lastCardSw", "classCW__SecureChannel.html#a588e75ab943c6bd6bdea03f2459cc46c", null ],
     [ "_lastNonce", "classCW__SecureChannel.html#aa75e706991a8a9f0238fa953eecc78fd", null ],
     [ "_logger", "classCW__SecureChannel.html#a1983ce0a00b012b7bde8547163c40444", null ],
     [ "_platform", "classCW__SecureChannel.html#a7e1adb1e7b6c67020eca8af092711e44", null ]

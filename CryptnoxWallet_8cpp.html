@@ -109,7 +109,11 @@ Include dependency graph for CryptnoxWallet.cpp:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ab43f3a06dae47a5028398fa5b1ba929c" id="r_ab43f3a06dae47a5028398fa5b1ba929c"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab43f3a06dae47a5028398fa5b1ba929c">cwIsEd25519</a> (uint8_t keyType)</td></tr>
+<tr class="memitem:a44781b2043c7c5eb1c73f2181d518b75" id="r_a44781b2043c7c5eb1c73f2181d518b75"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44781b2043c7c5eb1c73f2181d518b75">cwPinLength</a> (const <a class="el" href="structCW__SignRequest.html">CW_SignRequest</a> &amp;request)</td></tr>
+<tr class="memitem:ae03dda9331667dfa32a9659c97de9dcc" id="r_ae03dda9331667dfa32a9659c97de9dcc"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae03dda9331667dfa32a9659c97de9dcc">cwIsPrintable</a> (const uint8_t *text, uint8_t len)</td></tr>
 <tr class="memitem:aad28ff31c7c8b6aad2ee610b132d0a6f" id="r_aad28ff31c7c8b6aad2ee610b132d0a6f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad28ff31c7c8b6aad2ee610b132d0a6f">cwSignNeedsPath</a> (uint8_t keyType)</td></tr>
+<tr class="memitem:a61661f93a3bc9a5f00a91ee013033029" id="r_a61661f93a3bc9a5f00a91ee013033029"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61661f93a3bc9a5f00a91ee013033029">cwSignKeyTypeAllowed</a> (uint8_t keyType)</td></tr>
+<tr class="memitem:a07f457157b8279319e6288103e113ef2" id="r_a07f457157b8279319e6288103e113ef2"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07f457157b8279319e6288103e113ef2">cwDerReadInt</a> (const uint8_t *der, uint8_t derLength, uint8_t &amp;pos, uint8_t *out, uint8_t &amp;outLength)</td></tr>
 <tr class="memitem:a6fc61ec757531509827ba0723ae6ad8f" id="r_a6fc61ec757531509827ba0723ae6ad8f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fc61ec757531509827ba0723ae6ad8f">cwPubKeyTypeAllowed</a> (uint8_t keyType)</td></tr>
 <tr class="memitem:a61cff5312517c5e8afe08a1fdb01cd24" id="r_a61cff5312517c5e8afe08a1fdb01cd24"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61cff5312517c5e8afe08a1fdb01cd24">cwMaxEd25519Message</a> (const <a class="el" href="structCW__SignRequest.html">CW_SignRequest</a> &amp;request)</td></tr>
 </table>
@@ -119,6 +123,56 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition in file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a07f457157b8279319e6288103e113ef2" name="a07f457157b8279319e6288103e113ef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07f457157b8279319e6288103e113ef2">&#9670;&#160;</a></span>cwDerReadInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cwDerReadInt </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>der</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>derLength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t &amp;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t &amp;</td>          <td class="paramname"><span class="paramname"><em>outLength</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00066">66</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00156">CW_DER_TAG_INTEGER</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00568">CryptnoxWallet::parseDerSignature()</a>.</p>
+
+</div>
+</div>
 <a id="ab43f3a06dae47a5028398fa5b1ba929c" name="ab43f3a06dae47a5028398fa5b1ba929c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab43f3a06dae47a5028398fa5b1ba929c">&#9670;&#160;</a></span>cwIsEd25519()</h2>
 
@@ -144,7 +198,40 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">23</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00429">CryptnoxWallet::getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">CryptnoxWallet::sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">CryptnoxWallet::sign()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00492">CryptnoxWallet::getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">CryptnoxWallet::sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">CryptnoxWallet::sign()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
+
+</div>
+</div>
+<a id="ae03dda9331667dfa32a9659c97de9dcc" name="ae03dda9331667dfa32a9659c97de9dcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae03dda9331667dfa32a9659c97de9dcc">&#9670;&#160;</a></span>cwIsPrintable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cwIsPrintable </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00037">37</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00284">CryptnoxWallet::getCardInfo()</a>.</p>
 
 </div>
 </div>
@@ -171,11 +258,42 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00059">59</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00117">117</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00140">CW_MAX_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00141">CW_USER_DATA_PAGE_SIZE</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00029">cwSignNeedsPath()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00079">CW_SignRequest::derivePath</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00080">CW_SignRequest::derivePathLength</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00076">CW_SignRequest::pinLessMode</a>.</p>
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00143">CW_MAX_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00144">CW_USER_DATA_PAGE_SIZE</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00047">cwSignNeedsPath()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00079">CW_SignRequest::derivePath</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00080">CW_SignRequest::derivePathLength</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00076">CW_SignRequest::pinLessMode</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
+
+</div>
+</div>
+<a id="a44781b2043c7c5eb1c73f2181d518b75" name="a44781b2043c7c5eb1c73f2181d518b75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44781b2043c7c5eb1c73f2181d518b75">&#9670;&#160;</a></span>cwPinLength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t cwPinLength </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structCW__SignRequest.html">CW_SignRequest</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00028">28</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00143">CW_MAX_PIN_LENGTH</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00075">CW_SignRequest::pin</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -202,11 +320,42 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00038">38</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00096">96</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00093">CW_SIGN_CURR_ED25519</a>, <a class="el" href="CW__Defs_8h_source.html#l00088">CW_SIGN_CURR_K1</a>, <a class="el" href="CW__Defs_8h_source.html#l00089">CW_SIGN_CURR_R1</a>, <a class="el" href="CW__Defs_8h_source.html#l00094">CW_SIGN_DERIVE_ED25519</a>, <a class="el" href="CW__Defs_8h_source.html#l00090">CW_SIGN_DERIVE_K1</a>, and <a class="el" href="CW__Defs_8h_source.html#l00091">CW_SIGN_DERIVE_R1</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00429">CryptnoxWallet::getPublicKey()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00492">CryptnoxWallet::getPublicKey()</a>.</p>
+
+</div>
+</div>
+<a id="a61661f93a3bc9a5f00a91ee013033029" name="a61661f93a3bc9a5f00a91ee013033029"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61661f93a3bc9a5f00a91ee013033029">&#9670;&#160;</a></span>cwSignKeyTypeAllowed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cwSignKeyTypeAllowed </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>keyType</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00055">55</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00093">CW_SIGN_CURR_ED25519</a>, <a class="el" href="CW__Defs_8h_source.html#l00088">CW_SIGN_CURR_K1</a>, <a class="el" href="CW__Defs_8h_source.html#l00089">CW_SIGN_CURR_R1</a>, <a class="el" href="CW__Defs_8h_source.html#l00094">CW_SIGN_DERIVE_ED25519</a>, <a class="el" href="CW__Defs_8h_source.html#l00090">CW_SIGN_DERIVE_K1</a>, <a class="el" href="CW__Defs_8h_source.html#l00091">CW_SIGN_DERIVE_R1</a>, and <a class="el" href="CW__Defs_8h_source.html#l00092">CW_SIGN_PINLESS_K1</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -233,9 +382,9 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00029">29</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00047">47</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00059">cwMaxEd25519Message()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00429">CryptnoxWallet::getPublicKey()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00117">cwMaxEd25519Message()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00492">CryptnoxWallet::getPublicKey()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>

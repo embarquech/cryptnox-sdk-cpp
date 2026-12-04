@@ -31,6 +31,7 @@ var CW__SecureChannel_8cpp =
     [ "RESPONSE_SELECT_IN_BYTES", "CW__SecureChannel_8cpp.html#a460ee1a0f1a0e3420b7f4f621b35157b", null ],
     [ "RESPONSE_STATUS_WORDS_IN_BYTES", "CW__SecureChannel_8cpp.html#a06c6580716e31d8e2dc06ce292908f0c", null ],
     [ "SEND_APDU_MAX_LEN", "CW__SecureChannel_8cpp.html#acb48e7c75b9b39117ac42c6dda5676b8", null ],
+    [ "derIntTo32", "CW__SecureChannel_8cpp.html#a913796073656ed768b0db4074cae09cd", null ],
     [ "derReadLength", "CW__SecureChannel_8cpp.html#acdd54e4da856f1f72ecab50c0dcdd980", null ],
     [ "derSkipField", "CW__SecureChannel_8cpp.html#a094702c16ed427969d63c68bf8ece2d1", null ],
     [ "derWalkMfCert", "CW__SecureChannel_8cpp.html#a09eb00e9790709b7ca33c49b28be30c7", null ],

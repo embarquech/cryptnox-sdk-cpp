@@ -106,7 +106,7 @@ Collaboration diagram for CryptnoxWallet:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a440a5e156f543891a23f2e9668ddad91" id="r_a440a5e156f543891a23f2e9668ddad91"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a440a5e156f543891a23f2e9668ddad91">CryptnoxWallet</a> (<a class="el" href="classCW__NfcTransport.html">CW_NfcTransport</a> &amp;driver, <a class="el" href="classCW__Logger.html">CW_Logger</a> &amp;<a class="el" href="test__pr28_8cpp.html#a9b241c970a9a57b65d0d560c5b4c86d8">logger</a>, <a class="el" href="classCW__CryptoProvider.html">CW_CryptoProvider</a> &amp;crypto, <a class="el" href="classCW__Platform.html">CW_Platform</a> &amp;<a class="el" href="test__pr28_8cpp.html#ae13897b5c93ee69436c574b60fec7516">platform</a>)</td></tr>
+<tr class="memitem:a440a5e156f543891a23f2e9668ddad91" id="r_a440a5e156f543891a23f2e9668ddad91"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a440a5e156f543891a23f2e9668ddad91">CryptnoxWallet</a> (<a class="el" href="classCW__NfcTransport.html">CW_NfcTransport</a> &amp;driver, <a class="el" href="classCW__Logger.html">CW_Logger</a> &amp;<a class="el" href="test__host_8cpp.html#a9b241c970a9a57b65d0d560c5b4c86d8">logger</a>, <a class="el" href="classCW__CryptoProvider.html">CW_CryptoProvider</a> &amp;crypto, <a class="el" href="classCW__Platform.html">CW_Platform</a> &amp;<a class="el" href="test__host_8cpp.html#ae13897b5c93ee69436c574b60fec7516">platform</a>)</td></tr>
 <tr class="memdesc:a440a5e156f543891a23f2e9668ddad91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a <a class="el" href="classCryptnoxWallet.html" title="High-level interface for interacting with a Cryptnox Hardware Wallet over NFC.">CryptnoxWallet</a>.  <br /></td></tr>
 <tr class="memitem:a4cfad878f6d5c649b83d30b5ecf23527" id="r_a4cfad878f6d5c649b83d30b5ecf23527"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4cfad878f6d5c649b83d30b5ecf23527">CryptnoxWallet</a> (const <a class="el" href="classCryptnoxWallet.html">CryptnoxWallet</a> &amp;)=delete</td></tr>
 <tr class="memitem:a58a42d63ad36000234d879e44f28fd8b" id="r_a58a42d63ad36000234d879e44f28fd8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCryptnoxWallet.html">CryptnoxWallet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58a42d63ad36000234d879e44f28fd8b">operator=</a> (const <a class="el" href="classCryptnoxWallet.html">CryptnoxWallet</a> &amp;)=delete</td></tr>
@@ -166,7 +166,7 @@ Private Attributes</h2></td></tr>
 <div class="textblock"><p>High-level interface for interacting with a Cryptnox Hardware Wallet over NFC. </p>
 <p>Manages card connection, secure channel establishment (delegated to <a class="el" href="classCW__SecureChannel.html">CW_SecureChannel</a>), PIN verification, transaction signing, user-data writing, and card-info retrieval.</p>
 <p>Dependencies are injected by the caller via the constructor. The class itself only talks to the four abstract adapters, keeping the implementation platform-independent.</p>
-<dl class="section user"><dt>Typical lifecycle</dt><dd><div class="fragment"><div class="line"><a class="code hl_function" href="#a440a5e156f543891a23f2e9668ddad91">CryptnoxWallet</a> wallet(transport, <a class="code hl_variable" href="test__pr28_8cpp.html#a9b241c970a9a57b65d0d560c5b4c86d8">logger</a>, crypto, <a class="code hl_variable" href="test__pr28_8cpp.html#ae13897b5c93ee69436c574b60fec7516">platform</a>);</div>
+<dl class="section user"><dt>Typical lifecycle</dt><dd><div class="fragment"><div class="line"><a class="code hl_function" href="#a440a5e156f543891a23f2e9668ddad91">CryptnoxWallet</a> wallet(transport, <a class="code hl_variable" href="test__host_8cpp.html#a9b241c970a9a57b65d0d560c5b4c86d8">logger</a>, crypto, <a class="code hl_variable" href="test__host_8cpp.html#ae13897b5c93ee69436c574b60fec7516">platform</a>);</div>
 <div class="line">wallet.begin();</div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_struct" href="structCW__SecureSession.html">CW_SecureSession</a> session;</div>
@@ -175,14 +175,14 @@ Private Attributes</h2></td></tr>
 <div class="line">    wallet.sign(req);</div>
 <div class="line">}</div>
 <div class="line">wallet.disconnect(session);   <span class="comment">// mandatory — even on connect() failure</span></div>
-<div class="ttc" id="aclassCryptnoxWallet_html_a440a5e156f543891a23f2e9668ddad91"><div class="ttname"><a href="#a440a5e156f543891a23f2e9668ddad91">CryptnoxWallet::CryptnoxWallet</a></div><div class="ttdeci">CryptnoxWallet(CW_NfcTransport &amp;driver, CW_Logger &amp;logger, CW_CryptoProvider &amp;crypto, CW_Platform &amp;platform)</div><div class="ttdoc">Construct a CryptnoxWallet.</div><div class="ttdef"><b>Definition</b> <a href="CryptnoxWallet_8cpp_source.html#l00079">CryptnoxWallet.cpp:79</a></div></div>
-<div class="ttc" id="astructCW__SecureSession_html"><div class="ttname"><a href="structCW__SecureSession.html">CW_SecureSession</a></div><div class="ttdoc">Holds cryptographic session state for reentrant secure channel operations.</div><div class="ttdef"><b>Definition</b> <a href="CW__Defs_8h_source.html#l00200">CW_Defs.h:200</a></div></div>
-<div class="ttc" id="atest__pr28_8cpp_html_a9b241c970a9a57b65d0d560c5b4c86d8"><div class="ttname"><a href="test__pr28_8cpp.html#a9b241c970a9a57b65d0d560c5b4c86d8">logger</a></div><div class="ttdeci">static NullLogger logger</div><div class="ttdef"><b>Definition</b> <a href="test__pr28_8cpp_source.html#l00133">test_pr28.cpp:133</a></div></div>
-<div class="ttc" id="atest__pr28_8cpp_html_ae13897b5c93ee69436c574b60fec7516"><div class="ttname"><a href="test__pr28_8cpp.html#ae13897b5c93ee69436c574b60fec7516">platform</a></div><div class="ttdeci">static NullPlatform platform</div><div class="ttdef"><b>Definition</b> <a href="test__pr28_8cpp_source.html#l00134">test_pr28.cpp:134</a></div></div>
+<div class="ttc" id="aclassCryptnoxWallet_html_a440a5e156f543891a23f2e9668ddad91"><div class="ttname"><a href="#a440a5e156f543891a23f2e9668ddad91">CryptnoxWallet::CryptnoxWallet</a></div><div class="ttdeci">CryptnoxWallet(CW_NfcTransport &amp;driver, CW_Logger &amp;logger, CW_CryptoProvider &amp;crypto, CW_Platform &amp;platform)</div><div class="ttdoc">Construct a CryptnoxWallet.</div><div class="ttdef"><b>Definition</b> <a href="CryptnoxWallet_8cpp_source.html#l00137">CryptnoxWallet.cpp:137</a></div></div>
+<div class="ttc" id="astructCW__SecureSession_html"><div class="ttname"><a href="structCW__SecureSession.html">CW_SecureSession</a></div><div class="ttdoc">Holds cryptographic session state for reentrant secure channel operations.</div><div class="ttdef"><b>Definition</b> <a href="CW__Defs_8h_source.html#l00203">CW_Defs.h:203</a></div></div>
+<div class="ttc" id="atest__host_8cpp_html_a9b241c970a9a57b65d0d560c5b4c86d8"><div class="ttname"><a href="test__host_8cpp.html#a9b241c970a9a57b65d0d560c5b4c86d8">logger</a></div><div class="ttdeci">static NullLogger logger</div><div class="ttdef"><b>Definition</b> <a href="test__host_8cpp_source.html#l00203">test_host.cpp:203</a></div></div>
+<div class="ttc" id="atest__host_8cpp_html_ae13897b5c93ee69436c574b60fec7516"><div class="ttname"><a href="test__host_8cpp.html#ae13897b5c93ee69436c574b60fec7516">platform</a></div><div class="ttdeci">static NullPlatform platform</div><div class="ttdef"><b>Definition</b> <a href="test__host_8cpp_source.html#l00204">test_host.cpp:204</a></div></div>
 </div><!-- fragment --></dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Single-shot use — the class is non-copyable. Reuse the same <a class="el" href="classCryptnoxWallet.html">CryptnoxWallet</a> instance across multiple card sessions; do not construct one per APDU. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00155">155</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00156">156</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a440a5e156f543891a23f2e9668ddad91" name="a440a5e156f543891a23f2e9668ddad91"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a440a5e156f543891a23f2e9668ddad91">&#9670;&#160;</a></span>CryptnoxWallet() <span class="overload">[1/2]</span></h2>
@@ -224,9 +224,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00079">79</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00137">137</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00426">_platform</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="test__pr28_8cpp_source.html#l00133">logger</a>, and <a class="el" href="test__pr28_8cpp_source.html#l00134">platform</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00444">_platform</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="test__host_8cpp_source.html#l00203">logger</a>, and <a class="el" href="test__host_8cpp_source.html#l00204">platform</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a4cfad878f6d5c649b83d30b5ecf23527">CryptnoxWallet()</a>, and <a class="el" href="#a58a42d63ad36000234d879e44f28fd8b">operator=()</a>.</p>
 
@@ -255,7 +255,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8cpp_source.html#l00079">CryptnoxWallet()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8cpp_source.html#l00137">CryptnoxWallet()</a>.</p>
 
 </div>
 </div>
@@ -278,9 +278,9 @@ Private Attributes</h2></td></tr>
 <p>Initialize the NFC module via the underlying transport driver. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if the module was successfully initialised, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00088">88</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00146">146</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00553">printPN532FirmwareVersion()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00595">printPN532FirmwareVersion()</a>.</p>
 
 </div>
 </div>
@@ -316,11 +316,11 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">626</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">687</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00140">CW_MAX_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00141">CW_USER_DATA_PAGE_SIZE</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00029">cwSignNeedsPath()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00079">CW_SignRequest::derivePath</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00080">CW_SignRequest::derivePathLength</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00077">CW_SignRequest::hash</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00078">CW_SignRequest::hashLength</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00075">CW_SignRequest::pin</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00076">CW_SignRequest::pinLessMode</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00143">CW_MAX_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00144">CW_USER_DATA_PAGE_SIZE</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00028">cwPinLength()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00047">cwSignNeedsPath()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00079">CW_SignRequest::derivePath</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00080">CW_SignRequest::derivePathLength</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00077">CW_SignRequest::hash</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00078">CW_SignRequest::hashLength</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00075">CW_SignRequest::pin</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00076">CW_SignRequest::pinLessMode</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">sign()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">sign()</a>.</p>
 
 </div>
 </div>
@@ -353,11 +353,11 @@ Private Attributes</h2></td></tr>
 On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Always call <a class="el" href="#a5e52a31fba0f21862e588e1546ad1898">disconnect()</a> after this — even on failure — to release the reader for the next card cycle. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00096">96</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00154">154</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00426">_platform</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00210">CW_SecureSession::clear()</a>, <a class="el" href="CW__Defs_8h_source.html#l00145">CW_CONNECT_MAX_ATTEMPTS</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00127">establishSecureChannel()</a>, and <a class="el" href="platform__compat_8h_source.html#l00042">F</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00444">_platform</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00220">CW_SecureSession::clear()</a>, <a class="el" href="CW__Defs_8h_source.html#l00148">CW_CONNECT_MAX_ATTEMPTS</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00185">establishSecureChannel()</a>, and <a class="el" href="platform__compat_8h_source.html#l00042">F</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="test__pr28_8cpp_source.html#l00249">selectOnly()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00415">selectOnly()</a>.</p>
 
 </div>
 </div>
@@ -384,11 +384,11 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00757">757</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00806">806</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CW__Defs_8h_source.html#l00117">CW_RAW_SIGNATURE_SIZE</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, and <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CW__Defs_8h_source.html#l00120">CW_RAW_SIGNATURE_SIZE</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, and <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">sign()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">sign()</a>.</p>
 
 </div>
 </div>
@@ -411,15 +411,17 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 <p>Wipes any session keys and resets the NFC reader so the next card detection cycle starts from a clean state.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">session</td><td>Session to clear. Safe to pass a never-connected or partially-connected session.</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">session</td><td>Session to clear (always wiped). Safe to pass a never-connected or partially-connected session.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd>Must be called at the end of every card-processing iteration — including iterations where <a class="el" href="#a9231d6ed6a0634a8ab7c2a2710224a49">connect()</a> failed — otherwise the NFC reader may remain in an unresponsive state. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00221">221</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00279">279</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00210">CW_SecureSession::clear()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00545">isSecureChannelOpen()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, and <a class="el" href="CW__Defs_8h_source.html#l00220">CW_SecureSession::clear()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00736">check_disconnect()</a>.</p>
 
 </div>
 </div>
@@ -449,11 +451,11 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>true if mutual authentication succeeded, false if any step of the activation sequence (SELECT, certificate chain verification, ECDH, MAC check) failed.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>All sensitive ephemeral key material is wiped from the stack on every exit path (H-01, M-02). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00127">127</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00185">185</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00428">_lastCertResult</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00159">CW_CERT_OK</a>, <a class="el" href="CW__Defs_8h_source.html#l00184">CW_CURVE_SECP256R1</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00446">_lastCertResult</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00162">CW_CERT_OK</a>, <a class="el" href="CW__Defs_8h_source.html#l00187">CW_CURVE_SECP256R1</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00096">connect()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00154">connect()</a>.</p>
 
 </div>
 </div>
@@ -489,11 +491,11 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00694">694</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00764">764</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CW__Defs_8h_source.html#l00152">CW_DER_TAG_SEQUENCE</a>, <a class="el" href="CW__Defs_8h_source.html#l00081">CW_NOK</a>, <a class="el" href="CW__Defs_8h_source.html#l00117">CW_RAW_SIGNATURE_SIZE</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00114">CW_SignResult::errorCode</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00497">parseDerSignature()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00113">CW_SignResult::signature</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CW__Defs_8h_source.html#l00155">CW_DER_TAG_SEQUENCE</a>, <a class="el" href="CW__Defs_8h_source.html#l00081">CW_NOK</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00114">CW_SignResult::errorCode</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01160">CW_SecureChannel::parseDerSigToRaw()</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00113">CW_SignResult::signature</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">sign()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">sign()</a>.</p>
 
 </div>
 </div>
@@ -524,11 +526,13 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the secure exchange completed and (when <code>info</code> is non-NULL) parsing the name/email fields succeeded. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the secure exchange completed and (when <code>info</code> is non-NULL) parsing the name/email fields succeeded. <code class="param">info</code> is only written on success; fields with bytes outside printable ASCII are refused. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00228">228</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00284">284</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00045">CW_CARD_EMAIL_MAX_LEN</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00042">CW_CARD_NAME_MAX_LEN</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00057">CW_CardInfo::email</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00545">isSecureChannelOpen()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00056">CW_CardInfo::name</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00045">CW_CARD_EMAIL_MAX_LEN</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00042">CW_CARD_NAME_MAX_LEN</a>, <a class="el" href="CW__Defs_8h_source.html#l00147">CW_SECURE_PAYLOAD_MAX</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00037">cwIsPrintable()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00057">CW_CardInfo::email</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00587">isSecureChannelOpen()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00056">CW_CardInfo::name</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00719">check_card_info()</a>.</p>
 
 </div>
 </div>
@@ -576,11 +580,11 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success; false on bad arguments, a closed session, a card refusal, or a response that is not an uncompressed key.</dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>The PIN must already have been verified for this session (see <a class="el" href="#acfae75a7be8662c18d2e6af829ef77a0">verifyPin</a>) — the card refuses the export otherwise, except on the PIN-less path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00345">345</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00405">405</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CW__Defs_8h_source.html#l00120">CW_RAW_PUBKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00121">CW_SEC1_PUBKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00122">CW_SEC1_UNCOMPRESSED_TAG</a>, <a class="el" href="CW__Defs_8h_source.html#l00088">CW_SIGN_CURR_K1</a>, <a class="el" href="CW__Defs_8h_source.html#l00090">CW_SIGN_DERIVE_K1</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00345">getPublicKey()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CW__Defs_8h_source.html#l00123">CW_RAW_PUBKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00124">CW_SEC1_PUBKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00125">CW_SEC1_UNCOMPRESSED_TAG</a>, <a class="el" href="CW__Defs_8h_source.html#l00088">CW_SIGN_CURR_K1</a>, <a class="el" href="CW__Defs_8h_source.html#l00090">CW_SIGN_DERIVE_K1</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00405">getPublicKey()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="test__pr28_8cpp_source.html#l00305">check_ed25519_applet_gate()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00259">check_pubkey_allow_list()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00345">getPublicKey()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00471">check_ed25519_applet_gate()</a>, <a class="el" href="test__host_8cpp_source.html#l00425">check_pubkey_allow_list()</a>, <a class="el" href="test__host_8cpp_source.html#l00691">check_pubkey_results()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00405">getPublicKey()</a>.</p>
 
 </div>
 </div>
@@ -634,20 +638,20 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">session</td><td>Valid secure session. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">keyType</td><td>One of the <code>CW_SIGN_CURR_*</code> / <code>CW_SIGN_DERIVE_*</code> constants; anything else (derive-and-make-current, PIN-less, unknown curve) is refused. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">derivePath</td><td>BIP32 path bytes for DERIVE key types; <code>NULL</code> for current-key. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">derivePathLength</td><td>Length of <code class="param">derivePath</code> (multiple of 4); 0 for current-key. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">derivePath</td><td>BIP32 path bytes for DERIVE key types; must be <code>NULL</code> for current-key. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">derivePathLength</td><td>Length of <code class="param">derivePath</code> (multiple of 4); must be 0 for current-key. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">pubKey</td><td>Buffer to receive the raw key bytes. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">pubKeyBufSize</td><td>Size of <code class="param">pubKey</code> (≥ 32 for Ed25519, ≥ 65 for k1/r1). </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">pubKeyLength</td><td>Actual number of key bytes written on success. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true on success, false on closed/invalid session, bad parameters, a buffer too small for the returned key, or transport / MAC failure.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true on success, false on closed/invalid session, bad parameters, a buffer too small for the returned key, a key of the wrong length or format (Ed25519: 32 bytes; k1/r1: 65 bytes starting 0x04, or a bare 64-byte X || Y), or transport / MAC failure.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Ed25519 key types require applet v2.0+. On an older applet this returns false without sending anything. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00429">429</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00492">492</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00138">CW_MAX_DERIVE_PATH_LENGTH</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00038">cwPubKeyTypeAllowed()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00029">cwSignNeedsPath()</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00545">isSecureChannelOpen()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00122">CW_ED25519_PUBKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00141">CW_MAX_DERIVE_PATH_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00123">CW_RAW_PUBKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00124">CW_SEC1_PUBKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00125">CW_SEC1_UNCOMPRESSED_TAG</a>, <a class="el" href="CW__Defs_8h_source.html#l00147">CW_SECURE_PAYLOAD_MAX</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00096">cwPubKeyTypeAllowed()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00047">cwSignNeedsPath()</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00587">isSecureChannelOpen()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
 
 </div>
 </div>
@@ -674,11 +678,11 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00545">545</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00587">587</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00201">CW_SecureSession::aesKey</a>, and <a class="el" href="CW__Defs_8h_source.html#l00075">CW_AESKEY_SIZE</a>.</p>
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00204">CW_SecureSession::aesKey</a>, and <a class="el" href="CW__Defs_8h_source.html#l00075">CW_AESKEY_SIZE</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00221">disconnect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00228">getCardInfo()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00429">getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">validateSignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00282">verifyPin()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00305">writeUserData()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00284">getCardInfo()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00492">getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">validateSignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00342">verifyPin()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00365">writeUserData()</a>.</p>
 
 </div>
 </div>
@@ -709,9 +713,9 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 <p>Lets a caller tell a card that failed its authenticity check from one that was pulled away or did not answer — both make <a class="el" href="#a8584e36b3c8c088ad1ee18358246262e" title="Establish a secure channel (SELECT → certificate → ECDH → mutual auth).">establishSecureChannel()</a> return false.</p>
 <dl class="section return"><dt>Returns</dt><dd><code>CW_CERT_OK</code> unless the last attempt reached the chain check and it failed; then the <code>CW_CERT_*</code> code (<a class="el" href="CW__Defs_8h.html">CW_Defs.h</a>). Reset to <code>CW_CERT_OK</code> at the start of every attempt. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00225">225</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00226">226</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00428">_lastCertResult</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00446">_lastCertResult</a>.</p>
 
 </div>
 </div>
@@ -738,7 +742,7 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8cpp_source.html#l00079">CryptnoxWallet()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8cpp_source.html#l00137">CryptnoxWallet()</a>.</p>
 
 </div>
 </div>
@@ -801,13 +805,13 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true on success, false on malformed DER. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true on success, false on malformed DER: a missing tag or length byte, an empty or over-long INTEGER, a 33-byte INTEGER without the 0x00 pad, or r / s equal to 0. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00497">497</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00568">568</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00153">CW_DER_TAG_INTEGER</a>, <a class="el" href="CW__Defs_8h_source.html#l00152">CW_DER_TAG_SEQUENCE</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00155">CW_DER_TAG_SEQUENCE</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00066">cwDerReadInt()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00694">extractRawSignature()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00549">check_parsers()</a>.</p>
 
 </div>
 </div>
@@ -834,11 +838,11 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00553">553</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00595">595</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00088">begin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00146">begin()</a>.</p>
 
 </div>
 </div>
@@ -894,11 +898,11 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">667</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">730</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00109">CW_SIGN_NO_KEY_LOADED</a>, <a class="el" href="CW__Defs_8h_source.html#l00105">CW_SIGN_SIG_EDDSA</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00114">CW_SignResult::errorCode</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00072">CW_SignRequest::session</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00074">CW_SignRequest::signatureType</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00115">CW_SignResult::cardSw</a>, <a class="el" href="CW__Defs_8h_source.html#l00116">CW_SIGN_CHANNEL_ERROR</a>, <a class="el" href="CW__Defs_8h_source.html#l00109">CW_SIGN_NO_KEY_LOADED</a>, <a class="el" href="CW__Defs_8h_source.html#l00115">CW_SIGN_PIN_REJECTED</a>, <a class="el" href="CW__Defs_8h_source.html#l00105">CW_SIGN_SIG_EDDSA</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00114">CW_SignResult::errorCode</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00072">CW_SignRequest::session</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00074">CW_SignRequest::signatureType</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">sign()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">sign()</a>.</p>
 
 </div>
 </div>
@@ -920,7 +924,7 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 <p>Sign a digest or message using a card-resident key. </p>
 <p>Builds the SIGN payload, sends it through the secure channel and returns the signature in its 64-byte raw form. Depending on the key and signature type:</p>
 <ul>
-<li><b>ECDSA</b> (<a class="el" href="CW__Defs_8h.html#a96fed9be166364a32f8d85dfd64b3ec4">CW_SIGN_SIG_ECDSA_LOW_S</a> / <a class="el" href="CW__Defs_8h.html#a317d114f3711b4f691b5603e9bf2f135">CW_SIGN_SIG_ECDSA_EOSIO</a>): <code>hash</code> is a 32-byte digest. Payload: hash || optional BIP32 path || optional PIN. The card's DER signature is unpacked to r[32] || s[32].</li>
+<li><b>ECDSA</b> (<a class="el" href="CW__Defs_8h.html#a96fed9be166364a32f8d85dfd64b3ec4">CW_SIGN_SIG_ECDSA_LOW_S</a> / <a class="el" href="CW__Defs_8h.html#a317d114f3711b4f691b5603e9bf2f135">CW_SIGN_SIG_ECDSA_EOSIO</a>): <code>hash</code> is exactly a 32-byte digest. Payload: hash || optional BIP32 path || optional PIN. The card's DER signature is unpacked to r[32] || s[32]; zero or malformed r / s is refused.</li>
 <li><b>Ed25519</b> (<code>CW_SIGN_*_ED25519</code>, applet 2.0+): <code>hash</code> is the RAW message, the card hashes it. Payload: len(2, big-endian) || message || optional path || optional PIN. P2 is forced to <a class="el" href="CW__Defs_8h.html#a07b86050bbfca018dc87c13c3034d7e5">CW_SIGN_SIG_EDDSA</a>. The card returns a raw 64-byte R[32] || S[32]. The maximum message length depends on the path sent: 197 bytes with the current key, 181 bytes with a 4-level path.</li>
 <li><b>Schnorr BIP340</b> (<a class="el" href="CW__Defs_8h.html#ab01f3f53dad2bbb3ad1d0be3539ea1fb">CW_SIGN_SIG_SCHNORR_BIP340</a>): <code>hash</code> is a 32-byte digest; the card returns a raw 64-byte signature, no DER.</li>
 </ul>
@@ -935,23 +939,27 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
   <table class="retval">
     <tr><td class="paramname">CW_OK</td><td>Signature valid. </td></tr>
     <tr><td class="paramname">CW_INVALID_SESSION</td><td>Secure channel not open. </td></tr>
-    <tr><td class="paramname">CW_SIGN_KEY_TOO_SHORT</td><td>Missing hash buffer / zero length. </td></tr>
-    <tr><td class="paramname">CW_SIGN_INVALID_PATH</td><td>Bad derivation path. </td></tr>
+    <tr><td class="paramname">CW_SIGN_KEY_TOO_SHORT</td><td>Missing hash buffer or zero length. </td></tr>
+    <tr><td class="paramname">CW_SIGN_BAD_DIGEST_LENGTH</td><td>ECDSA / Schnorr digest that is not 32 bytes. </td></tr>
+    <tr><td class="paramname">CW_SIGN_INVALID_PATH</td><td>Bad derivation path, or a path with a current-key / PIN-less key type. </td></tr>
     <tr><td class="paramname">CW_SIGN_MESSAGE_TOO_LONG</td><td>Hash/message too long for the key type. </td></tr>
-    <tr><td class="paramname">CW_SIGN_UNSUPPORTED_KEY_TYPE</td><td>Ed25519 key type on an applet older than 2.0. </td></tr>
-    <tr><td class="paramname">CW_SIGN_NO_KEY_LOADED</td><td>Card rejected the SIGN APDU. </td></tr>
-    <tr><td class="paramname">CW_SIGN_PIN_INCORRECT</td><td>PIN length out of range. </td></tr>
-    <tr><td class="paramname">CW_SIGN_KEY_TOO_SHORT_WITH_PINLESS_MODE</td><td>PIN-less mode requested but <code>keyType</code> is not <a class="el" href="CW__Defs_8h.html#a0662aa17247d87f1618b20ab291f0dcb">CW_SIGN_PINLESS_K1</a>.</td></tr>
+    <tr><td class="paramname">CW_SIGN_UNSUPPORTED_KEY_TYPE</td><td>Unknown key or signature type, derive-and-make-current, or Ed25519 on an applet older than 2.0. </td></tr>
+    <tr><td class="paramname">CW_SIGN_PIN_INCORRECT</td><td>PIN malformed locally (1-3 bytes or not ASCII digits); nothing was sent. </td></tr>
+    <tr><td class="paramname">CW_SIGN_PIN_REJECTED</td><td>Card refused the PIN (SW 63Cx, x = tries left, in <code>cardSw</code>). Do not retry the same PIN. </td></tr>
+    <tr><td class="paramname">CW_SIGN_NO_KEY_LOADED</td><td>Card refused the SIGN APDU with another SW (in <code>cardSw</code>). </td></tr>
+    <tr><td class="paramname">CW_SIGN_CHANNEL_ERROR</td><td>Transport, MAC or response-format failure; the session is cleared, reconnect. </td></tr>
+    <tr><td class="paramname">CW_NOK</td><td>Malformed signature in the card's answer. </td></tr>
+    <tr><td class="paramname">CW_SIGN_KEY_TOO_SHORT_WITH_PINLESS_MODE</td><td><code>pinLessMode</code> and <a class="el" href="CW__Defs_8h.html#a0662aa17247d87f1618b20ab291f0dcb">CW_SIGN_PINLESS_K1</a> not used together.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section warning"><dt>Warning</dt><dd>When <code>pinLessMode</code> is false the <code>request.pin</code> field must be populated. The destructor of <a class="el" href="structCW__SignRequest.html">CW_SignRequest</a> securely wipes the PIN, but the caller must zero any other copy. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>When <code>pinLessMode</code> is false the <code>request.pin</code> field must be populated (or all zero after <a class="el" href="#acfae75a7be8662c18d2e6af829ef77a0">verifyPin</a>). <a class="el" href="#a539f73749cce012f4a973840c76d1275" title="Sign a digest or message using a card-resident key.">sign()</a> wipes <code>request.pin</code> before returning, so set it again before reusing the request; the caller must zero any other copy. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">384</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">444</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">buildSignPayload()</a>, <a class="el" href="CW__Defs_8h_source.html#l00081">CW_NOK</a>, <a class="el" href="CW__Defs_8h_source.html#l00080">CW_OK</a>, <a class="el" href="CW__Defs_8h_source.html#l00117">CW_RAW_SIGNATURE_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00104">CW_SIGN_SIG_SCHNORR_BIP340</a>, <a class="el" href="CW__Defs_8h_source.html#l00141">CW_USER_DATA_PAGE_SIZE</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00757">debugPrintSignature()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00114">CW_SignResult::errorCode</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00694">extractRawSignature()</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00113">CW_SignResult::signature</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00074">CW_SignRequest::signatureType</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">validateSignRequest()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">buildSignPayload()</a>, <a class="el" href="CW__Defs_8h_source.html#l00081">CW_NOK</a>, <a class="el" href="CW__Defs_8h_source.html#l00080">CW_OK</a>, <a class="el" href="CW__Defs_8h_source.html#l00120">CW_RAW_SIGNATURE_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00147">CW_SECURE_PAYLOAD_MAX</a>, <a class="el" href="CW__Defs_8h_source.html#l00104">CW_SIGN_SIG_SCHNORR_BIP340</a>, <a class="el" href="CW__Defs_8h_source.html#l00144">CW_USER_DATA_PAGE_SIZE</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00806">debugPrintSignature()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00114">CW_SignResult::errorCode</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00764">extractRawSignature()</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00075">CW_SignRequest::pin</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00113">CW_SignResult::signature</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00074">CW_SignRequest::signatureType</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">validateSignRequest()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="test__pr28_8cpp_source.html#l00296">signWith()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00603">check_sign_requests()</a>, <a class="el" href="test__host_8cpp_source.html#l00643">signK1()</a>, and <a class="el" href="test__host_8cpp_source.html#l00462">signWith()</a>.</p>
 
 </div>
 </div>
@@ -982,11 +990,11 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">557</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">599</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00118">CW_HASH_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00082">CW_INVALID_SESSION</a>, <a class="el" href="CW__Defs_8h_source.html#l00138">CW_MAX_DERIVE_PATH_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00140">CW_MAX_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00139">CW_MIN_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00112">CW_SIGN_INVALID_PATH</a>, <a class="el" href="CW__Defs_8h_source.html#l00108">CW_SIGN_KEY_TOO_SHORT</a>, <a class="el" href="CW__Defs_8h_source.html#l00111">CW_SIGN_KEY_TOO_SHORT_WITH_PINLESS_MODE</a>, <a class="el" href="CW__Defs_8h_source.html#l00113">CW_SIGN_MESSAGE_TOO_LONG</a>, <a class="el" href="CW__Defs_8h_source.html#l00110">CW_SIGN_PIN_INCORRECT</a>, <a class="el" href="CW__Defs_8h_source.html#l00092">CW_SIGN_PINLESS_K1</a>, <a class="el" href="CW__Defs_8h_source.html#l00114">CW_SIGN_UNSUPPORTED_KEY_TYPE</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00059">cwMaxEd25519Message()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00029">cwSignNeedsPath()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00079">CW_SignRequest::derivePath</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00080">CW_SignRequest::derivePathLength</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00114">CW_SignResult::errorCode</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00077">CW_SignRequest::hash</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00078">CW_SignRequest::hashLength</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00545">isSecureChannelOpen()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00075">CW_SignRequest::pin</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00076">CW_SignRequest::pinLessMode</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00072">CW_SignRequest::session</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00121">CW_HASH_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00082">CW_INVALID_SESSION</a>, <a class="el" href="CW__Defs_8h_source.html#l00141">CW_MAX_DERIVE_PATH_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00142">CW_MIN_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00117">CW_SIGN_BAD_DIGEST_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00112">CW_SIGN_INVALID_PATH</a>, <a class="el" href="CW__Defs_8h_source.html#l00108">CW_SIGN_KEY_TOO_SHORT</a>, <a class="el" href="CW__Defs_8h_source.html#l00111">CW_SIGN_KEY_TOO_SHORT_WITH_PINLESS_MODE</a>, <a class="el" href="CW__Defs_8h_source.html#l00113">CW_SIGN_MESSAGE_TOO_LONG</a>, <a class="el" href="CW__Defs_8h_source.html#l00110">CW_SIGN_PIN_INCORRECT</a>, <a class="el" href="CW__Defs_8h_source.html#l00092">CW_SIGN_PINLESS_K1</a>, <a class="el" href="CW__Defs_8h_source.html#l00104">CW_SIGN_SIG_SCHNORR_BIP340</a>, <a class="el" href="CW__Defs_8h_source.html#l00114">CW_SIGN_UNSUPPORTED_KEY_TYPE</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00023">cwIsEd25519()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00117">cwMaxEd25519Message()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00028">cwPinLength()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00055">cwSignKeyTypeAllowed()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00047">cwSignNeedsPath()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00079">CW_SignRequest::derivePath</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00080">CW_SignRequest::derivePathLength</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00114">CW_SignResult::errorCode</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00077">CW_SignRequest::hash</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00078">CW_SignRequest::hashLength</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00587">isSecureChannelOpen()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00073">CW_SignRequest::keyType</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00075">CW_SignRequest::pin</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00076">CW_SignRequest::pinLessMode</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00072">CW_SignRequest::session</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00074">CW_SignRequest::signatureType</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">sign()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">sign()</a>.</p>
 
 </div>
 </div>
@@ -1027,9 +1035,9 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the card accepted the PIN, false on wrong PIN, closed or invalid session, length out of range, or transport / MAC failure.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Each failed attempt decrements the card's PIN counter. Treat a false return as "wrong PIN" only after confirming session validity — a transport glitch should not be retried with a new PIN. A wrong PIN or any card / transport failure clears <code class="param">session:</code> call <a class="el" href="#a9231d6ed6a0634a8ab7c2a2710224a49">connect</a> again before the next command. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00282">282</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00342">342</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00140">CW_MAX_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00139">CW_MIN_PIN_LENGTH</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00545">isSecureChannelOpen()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00143">CW_MAX_PIN_LENGTH</a>, <a class="el" href="CW__Defs_8h_source.html#l00142">CW_MIN_PIN_LENGTH</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00587">isSecureChannelOpen()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
 
 </div>
 </div>
@@ -1075,9 +1083,9 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false on closed session, bad parameters, <code class="param">dataLength</code> above one page, or transport / MAC failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00305">305</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8cpp_source.html#l00365">365</a> of file <a class="el" href="CryptnoxWallet_8cpp_source.html">CryptnoxWallet.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00425">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00427">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00141">CW_USER_DATA_PAGE_SIZE</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00545">isSecureChannelOpen()</a>.</p>
+<p class="reference">References <a class="el" href="CryptnoxWallet_8h_source.html#l00443">_logger</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00445">_secure</a>, <a class="el" href="CW__Defs_8h_source.html#l00144">CW_USER_DATA_PAGE_SIZE</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00587">isSecureChannelOpen()</a>.</p>
 
 </div>
 </div>
@@ -1104,9 +1112,9 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 
 <p>See <a class="el" href="#a891e25981705ce8c83901db04e040551" title="Certificate-chain result of the last establishSecureChannel().">lastCertResult()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00428">428</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00446">446</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00127">establishSecureChannel()</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00225">lastCertResult()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00185">establishSecureChannel()</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00226">lastCertResult()</a>.</p>
 
 </div>
 </div>
@@ -1132,9 +1140,9 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 
 <p>Logging interface. </p>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00425">425</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00443">443</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00096">connect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00079">CryptnoxWallet()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00757">debugPrintSignature()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00127">establishSecureChannel()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00694">extractRawSignature()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00228">getCardInfo()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00345">getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00429">getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">sign()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">validateSignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00282">verifyPin()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00305">writeUserData()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00154">connect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00137">CryptnoxWallet()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00806">debugPrintSignature()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00185">establishSecureChannel()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00764">extractRawSignature()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00284">getCardInfo()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00405">getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00492">getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">sign()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">validateSignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00342">verifyPin()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00365">writeUserData()</a>.</p>
 
 </div>
 </div>
@@ -1160,9 +1168,9 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 
 <p>Platform abstraction (sleep_ms). </p>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00426">426</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00444">444</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00096">connect()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00079">CryptnoxWallet()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00154">connect()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00137">CryptnoxWallet()</a>.</p>
 
 </div>
 </div>
@@ -1188,9 +1196,9 @@ On false: <code class="param">session</code> is zero-wiped. </dd></dl>
 
 <p>Owned secure channel. </p>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00427">427</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00445">445</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00088">begin()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00096">connect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00079">CryptnoxWallet()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00221">disconnect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00127">establishSecureChannel()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00228">getCardInfo()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00429">getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00553">printPN532FirmwareVersion()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">validateSignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00282">verifyPin()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00305">writeUserData()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00146">begin()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00154">connect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00137">CryptnoxWallet()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00279">disconnect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00185">establishSecureChannel()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00284">getCardInfo()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00492">getPublicKey()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00595">printPN532FirmwareVersion()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">validateSignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00342">verifyPin()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00365">writeUserData()</a>.</p>
 
 </div>
 </div>

@@ -97,6 +97,8 @@ $(function(){initNavTree('functions_vars.html','',''); });
 <li>_cachedMfCertLen&#160;:&#160;<a class="el" href="classCW__SecureChannel.html#a740f78dd7b634d1c4f1c707e3d463473">CW_SecureChannel</a></li>
 <li>_crypto&#160;:&#160;<a class="el" href="classCW__SecureChannel.html#aac4780f24c18f75e7b1b304fe2445178">CW_SecureChannel</a></li>
 <li>_driver&#160;:&#160;<a class="el" href="classCW__SecureChannel.html#a208b2d0ab6c3ba1a41b2b281719a8fb3">CW_SecureChannel</a></li>
+<li>_haveNonce&#160;:&#160;<a class="el" href="classCW__SecureChannel.html#a2831d1902f4a1f8093939359b10ba673">CW_SecureChannel</a></li>
+<li>_lastCardSw&#160;:&#160;<a class="el" href="classCW__SecureChannel.html#a588e75ab943c6bd6bdea03f2459cc46c">CW_SecureChannel</a></li>
 <li>_lastCertResult&#160;:&#160;<a class="el" href="classCryptnoxWallet.html#ac3ade94f3a2a561cedf7bfac7ac4598b">CryptnoxWallet</a></li>
 <li>_lastNonce&#160;:&#160;<a class="el" href="classCW__SecureChannel.html#aa75e706991a8a9f0238fa953eecc78fd">CW_SecureChannel</a></li>
 <li>_logger&#160;:&#160;<a class="el" href="classCryptnoxWallet.html#a538b17a2655f1ad640cc37e806f01a70">CryptnoxWallet</a>, <a class="el" href="classCW__SecureChannel.html#a1983ce0a00b012b7bde8547163c40444">CW_SecureChannel</a></li>
@@ -112,8 +114,10 @@ $(function(){initNavTree('functions_vars.html','',''); });
 
 
 <h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>cardSw&#160;:&#160;<a class="el" href="structCW__SignResult.html#aad48303503b033ace8124728f32d9f04">CW_SignResult</a></li>
 <li>ch&#160;:&#160;<a class="el" href="structRig.html#a9e246887cbabf88f71d1e74a702351b3">Rig</a></li>
-<li>crypto&#160;:&#160;<a class="el" href="structRig.html#a9e73c80b080262dbfd8665dcddfa5b94">Rig</a></li>
+<li>crypto&#160;:&#160;<a class="el" href="structRig.html#a9e73c80b080262dbfd8665dcddfa5b94">Rig</a>, <a class="el" href="structWalletRig.html#a07d11ee6ea305866df84bbb9fa981263">WalletRig</a></li>
+<li>ctr&#160;:&#160;<a class="el" href="classFakeNfc.html#ad73b1e3b9948e54bb96aa60d25ac65c4">FakeNfc</a></li>
 </ul>
 
 
@@ -130,6 +134,8 @@ $(function(){initNavTree('functions_vars.html','',''); });
 
 
 <h3 class="doxsection"><a id="index_f" name="index_f"></a>- f -</h3><ul>
+<li>failEcdh&#160;:&#160;<a class="el" href="classFakeCrypto.html#a5537b0344ff63b3056488ec5530b90ae">FakeCrypto</a></li>
+<li>failEnc&#160;:&#160;<a class="el" href="classFakeCrypto.html#ad1929bff8f0b6b31fc885c5fb50a0e90">FakeCrypto</a></li>
 <li>failMac&#160;:&#160;<a class="el" href="classFakeCrypto.html#a0811b8980d43c38003ee8f2c2c54898d">FakeCrypto</a></li>
 <li>failMacIv&#160;:&#160;<a class="el" href="classFakeCrypto.html#ad233c356f9595901a9e2224f25970005">FakeCrypto</a></li>
 </ul>
@@ -147,6 +153,7 @@ $(function(){initNavTree('functions_vars.html','',''); });
 
 
 <h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
+<li>innerSw&#160;:&#160;<a class="el" href="classFakeNfc.html#a51212fbd7cea33c4a81cf9ddcdd58e0f">FakeNfc</a></li>
 <li>iv&#160;:&#160;<a class="el" href="structCW__SecureSession.html#ace70404b860b19c6a961c993eedd469b">CW_SecureSession</a></li>
 </ul>
 
@@ -158,6 +165,8 @@ $(function(){initNavTree('functions_vars.html','',''); });
 
 <h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
 <li>last&#160;:&#160;<a class="el" href="classFakeNfc.html#a7782162dfa30f7643c39018ee2e39f42">FakeNfc</a></li>
+<li>lastLen&#160;:&#160;<a class="el" href="classFakeNfc.html#aafbbad1f7ea60a8b42ae04c53001a3cf">FakeNfc</a></li>
+<li>lastRespMac&#160;:&#160;<a class="el" href="classFakeNfc.html#a2a77de43f5ee1c199ee9704a2e99945b">FakeNfc</a></li>
 </ul>
 
 
@@ -169,7 +178,12 @@ $(function(){initNavTree('functions_vars.html','',''); });
 
 <h3 class="doxsection"><a id="index_n" name="index_n"></a>- n -</h3><ul>
 <li>name&#160;:&#160;<a class="el" href="structCW__CardInfo.html#a127fbcca2102755f6d494330e6897ebf">CW_CardInfo</a></li>
-<li>nfc&#160;:&#160;<a class="el" href="structRig.html#a3a618c2ea0242fb608ac0236d729672f">Rig</a></li>
+<li>nfc&#160;:&#160;<a class="el" href="structRig.html#a3a618c2ea0242fb608ac0236d729672f">Rig</a>, <a class="el" href="structWalletRig.html#a3fd335700b62a804cbfa34e87e7e286f">WalletRig</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>overReport&#160;:&#160;<a class="el" href="classFakeNfc.html#a050574395332c445332a1298d80d5286">FakeNfc</a></li>
 </ul>
 
 
@@ -186,13 +200,20 @@ $(function(){initNavTree('functions_vars.html','',''); });
 
 
 <h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
-<li>s&#160;:&#160;<a class="el" href="structRig.html#a45548d86a07a0070a9757745c662d3cf">Rig</a></li>
+<li>s&#160;:&#160;<a class="el" href="structRig.html#a45548d86a07a0070a9757745c662d3cf">Rig</a>, <a class="el" href="structWalletRig.html#a8c00d8a1645fa7108fb0c28093d1e6b2">WalletRig</a></li>
+<li>selectOverReport&#160;:&#160;<a class="el" href="classFakeNfc.html#a9a60ed14f5b6cb9a7c5a8038d117839e">FakeNfc</a></li>
 <li>sendOk&#160;:&#160;<a class="el" href="classFakeNfc.html#a78295b180dba0023878f09ff4c4b82bb">FakeNfc</a></li>
 <li>sent&#160;:&#160;<a class="el" href="classFakeNfc.html#a7309c94a2f72ed5d49b1ce0ee6b37ddb">FakeNfc</a></li>
 <li>session&#160;:&#160;<a class="el" href="structCW__SignRequest.html#a2eeb94ed74e9a34babd32fd38c3cc251">CW_SignRequest</a></li>
 <li>sessionIv&#160;:&#160;<a class="el" href="classFakeCrypto.html#a11e2a0f02b50b4ddd6e89ecb7bd046cc">FakeCrypto</a></li>
 <li>signature&#160;:&#160;<a class="el" href="structCW__SignResult.html#aefde572eb2e1e8778f602f46858c090f">CW_SignResult</a></li>
 <li>signatureType&#160;:&#160;<a class="el" href="structCW__SignRequest.html#a0324c690439b553d0458408430a8b905">CW_SignRequest</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_w" name="index_w"></a>- w -</h3><ul>
+<li>wallet&#160;:&#160;<a class="el" href="structWalletRig.html#ae6bf5952704d6fe122cbc4ad07143e2d">WalletRig</a></li>
+<li>wrapped&#160;:&#160;<a class="el" href="classFakeNfc.html#a367801bda5cf28ca44dd93b9800a935d">FakeNfc</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

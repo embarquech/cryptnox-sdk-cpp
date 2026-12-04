@@ -209,9 +209,9 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="test__pr28_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="328.88,-20.75 219.88,-20.75 219.88,0 328.88,0 328.88,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="274.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">tests/test_pr28.cpp</text>
+<g id="a_Node000008"><a xlink:href="test__host_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="328.5,-20.75 220.25,-20.75 220.25,0 328.5,0 328.5,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="274.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">tests/test_host.cpp</text>
 </a>
 </g>
 </g>

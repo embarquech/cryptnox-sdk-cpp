@@ -21,5 +21,6 @@ var hierarchy =
     [ "CW_SignResult", "structCW__SignResult.html", null ],
     [ "CW_Tron", "classCW__Tron.html", null ],
     [ "CW_Utils", "classCW__Utils.html", null ],
-    [ "Rig", "structRig.html", null ]
+    [ "Rig", "structRig.html", null ],
+    [ "WalletRig", "structWalletRig.html", null ]
 ];

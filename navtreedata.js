@@ -53,7 +53,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "CW__CryptoProvider_8h.html",
-"classCryptnoxWallet.html#a4dd3b06ea634ddf8805e6d5a0ece9199"
+"classCW__Utils.html#a07157e08522eedee4641be4973afdf4e"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

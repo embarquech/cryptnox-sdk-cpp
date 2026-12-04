@@ -106,7 +106,7 @@ Collaboration diagram for CW_SecureChannel:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a00f625c359bb036485ccdd5728a9b6f6" id="r_a00f625c359bb036485ccdd5728a9b6f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00f625c359bb036485ccdd5728a9b6f6">CW_SecureChannel</a> (<a class="el" href="classCW__NfcTransport.html">CW_NfcTransport</a> &amp;driver, <a class="el" href="classCW__Logger.html">CW_Logger</a> &amp;<a class="el" href="test__pr28_8cpp.html#a9b241c970a9a57b65d0d560c5b4c86d8">logger</a>, <a class="el" href="classCW__CryptoProvider.html">CW_CryptoProvider</a> &amp;crypto, <a class="el" href="classCW__Platform.html">CW_Platform</a> &amp;<a class="el" href="test__pr28_8cpp.html#ae13897b5c93ee69436c574b60fec7516">platform</a>)</td></tr>
+<tr class="memitem:a00f625c359bb036485ccdd5728a9b6f6" id="r_a00f625c359bb036485ccdd5728a9b6f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00f625c359bb036485ccdd5728a9b6f6">CW_SecureChannel</a> (<a class="el" href="classCW__NfcTransport.html">CW_NfcTransport</a> &amp;driver, <a class="el" href="classCW__Logger.html">CW_Logger</a> &amp;<a class="el" href="test__host_8cpp.html#a9b241c970a9a57b65d0d560c5b4c86d8">logger</a>, <a class="el" href="classCW__CryptoProvider.html">CW_CryptoProvider</a> &amp;crypto, <a class="el" href="classCW__Platform.html">CW_Platform</a> &amp;<a class="el" href="test__host_8cpp.html#ae13897b5c93ee69436c574b60fec7516">platform</a>)</td></tr>
 <tr class="memdesc:a00f625c359bb036485ccdd5728a9b6f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a <a class="el" href="classCW__SecureChannel.html" title="Implements the Cryptnox secure channel protocol over NFC.">CW_SecureChannel</a>.  <br /></td></tr>
 <tr class="memitem:a72d545800d6614545f37d80741e14628" id="r_a72d545800d6614545f37d80741e14628"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72d545800d6614545f37d80741e14628">CW_SecureChannel</a> (const <a class="el" href="classCW__SecureChannel.html">CW_SecureChannel</a> &amp;)=delete</td></tr>
 <tr class="memitem:a0954f7ac239499b82b72f5561c5bb2b8" id="r_a0954f7ac239499b82b72f5561c5bb2b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCW__SecureChannel.html">CW_SecureChannel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0954f7ac239499b82b72f5561c5bb2b8">operator=</a> (const <a class="el" href="classCW__SecureChannel.html">CW_SecureChannel</a> &amp;)=delete</td></tr>
@@ -120,6 +120,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:afdfc840a2aff15d6fe41a3eb9a826cad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the NFC reader firmware version to the logger.  <br /></td></tr>
 <tr class="memitem:aa38ee09005d2659c089cd94f43922a37" id="r_aa38ee09005d2659c089cd94f43922a37"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa38ee09005d2659c089cd94f43922a37">appletMajor</a> () const</td></tr>
 <tr class="memdesc:aa38ee09005d2659c089cd94f43922a37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applet major version read at the last SELECT.  <br /></td></tr>
+<tr class="memitem:aa7f70c7b9ae7ed1edb5fbfea65fd0b1c" id="r_aa7f70c7b9ae7ed1edb5fbfea65fd0b1c"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7f70c7b9ae7ed1edb5fbfea65fd0b1c">lastCardSw</a> () const</td></tr>
+<tr class="memdesc:aa7f70c7b9ae7ed1edb5fbfea65fd0b1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status word of the last <a class="el" href="#ad36597824b83c7a110f369a99d32d6fe">aesCbcEncrypt</a> exchange.  <br /></td></tr>
 <tr class="memitem:a7afa1f7bbd9c0e45069893b00883fd11" id="r_a7afa1f7bbd9c0e45069893b00883fd11"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7afa1f7bbd9c0e45069893b00883fd11">selectApdu</a> ()</td></tr>
 <tr class="memdesc:a7afa1f7bbd9c0e45069893b00883fd11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send the SELECT APDU to activate the Cryptnox application.  <br /></td></tr>
 <tr class="memitem:a72983a22674a33744054095eb7e9d3f9" id="r_a72983a22674a33744054095eb7e9d3f9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72983a22674a33744054095eb7e9d3f9">getCardCertificate</a> (uint8_t *cardCertificate, uint8_t &amp;cardCertificateLength)</td></tr>
@@ -147,16 +149,14 @@ Public Member Functions</h2></td></tr>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:aa8ec1e3ccb023a4fef012675d7fe9388" id="r_aa8ec1e3ccb023a4fef012675d7fe9388"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8ec1e3ccb023a4fef012675d7fe9388">extractCardEphemeralKey</a> (const uint8_t *cardCertificate, uint8_t *cardEphemeralPubKey, uint8_t *fullEphemeralPubKey65=NULL)</td></tr>
 <tr class="memdesc:aa8ec1e3ccb023a4fef012675d7fe9388"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract the card's ephemeral EC P-256 public key from a certificate.  <br /></td></tr>
+<tr class="memitem:a15eb104e979bb18997faf2d704683608" id="r_a15eb104e979bb18997faf2d704683608"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15eb104e979bb18997faf2d704683608">parseDerSigToRaw</a> (const uint8_t *der, uint8_t derLen, uint8_t *raw64)</td></tr>
+<tr class="memdesc:a15eb104e979bb18997faf2d704683608"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a DER ECDSA signature into raw r[32] || s[32].  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:ab383c509c399c2eaf093c1afacb51136" id="r_ab383c509c399c2eaf093c1afacb51136"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab383c509c399c2eaf093c1afacb51136">macIvForCounter</a> (const <a class="el" href="structCW__SecureSession.html">CW_SecureSession</a> &amp;session, uint8_t *macIv)</td></tr>
 <tr class="memdesc:ab383c509c399c2eaf093c1afacb51136"><td class="mdescLeft">&#160;</td><td class="mdescRight">MAC IV for the current counter (zero on 1.6.x).  <br /></td></tr>
 <tr class="memitem:a4bf5fd741bbbd15e00f37d5362e4e1a5" id="r_a4bf5fd741bbbd15e00f37d5362e4e1a5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bf5fd741bbbd15e00f37d5362e4e1a5">verifyEcdsaSha256</a> (const uint8_t *pubKey64, const uint8_t *message, uint16_t msgLen, const uint8_t *derSig, uint8_t derSigLen)</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
-Static Private Member Functions</h2></td></tr>
-<tr class="memitem:a15eb104e979bb18997faf2d704683608" id="r_a15eb104e979bb18997faf2d704683608"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15eb104e979bb18997faf2d704683608">parseDerSigToRaw</a> (const uint8_t *der, uint8_t derLen, uint8_t *raw64)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -170,8 +170,12 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a7e1adb1e7b6c67020eca8af092711e44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Platform abstraction (sleep_ms).  <br /></td></tr>
 <tr class="memitem:aa75e706991a8a9f0238fa953eecc78fd" id="r_aa75e706991a8a9f0238fa953eecc78fd"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa75e706991a8a9f0238fa953eecc78fd">_lastNonce</a> [<a class="el" href="CW__Defs_8h.html#a9bd1c342a843f48ace5a8cadda6b7339">CW_CERT_NONCE_SIZE</a>] {}</td></tr>
 <tr class="memdesc:aa75e706991a8a9f0238fa953eecc78fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nonce sent in the last <a class="el" href="#a72983a22674a33744054095eb7e9d3f9" title="Retrieve the card&#39;s ephemeral public key via GET CARD CERTIFICATE.">getCardCertificate()</a> call; checked in <a class="el" href="#a8368b07ac2f5885dbe68a4ac5e2973b9" title="Verify the full card certificate chain against the trusted CA.">verifyCertificateChain()</a>.  <br /></td></tr>
+<tr class="memitem:a2831d1902f4a1f8093939359b10ba673" id="r_a2831d1902f4a1f8093939359b10ba673"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2831d1902f4a1f8093939359b10ba673">_haveNonce</a> {}</td></tr>
+<tr class="memdesc:a2831d1902f4a1f8093939359b10ba673"><td class="mdescLeft">&#160;</td><td class="mdescRight">True between <a class="el" href="#a72983a22674a33744054095eb7e9d3f9" title="Retrieve the card&#39;s ephemeral public key via GET CARD CERTIFICATE.">getCardCertificate()</a> and the <a class="el" href="#a8368b07ac2f5885dbe68a4ac5e2973b9" title="Verify the full card certificate chain against the trusted CA.">verifyCertificateChain()</a> that consumes the nonce.  <br /></td></tr>
+<tr class="memitem:a588e75ab943c6bd6bdea03f2459cc46c" id="r_a588e75ab943c6bd6bdea03f2459cc46c"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a588e75ab943c6bd6bdea03f2459cc46c">_lastCardSw</a> {}</td></tr>
+<tr class="memdesc:a588e75ab943c6bd6bdea03f2459cc46c"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <a class="el" href="#aa7f70c7b9ae7ed1edb5fbfea65fd0b1c">lastCardSw</a>.  <br /></td></tr>
 <tr class="memitem:a740f78dd7b634d1c4f1c707e3d463473" id="r_a740f78dd7b634d1c4f1c707e3d463473"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a740f78dd7b634d1c4f1c707e3d463473">_cachedMfCertLen</a> {}</td></tr>
-<tr class="memdesc:a740f78dd7b634d1c4f1c707e3d463473"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-zero when s_mfCertBuf holds a valid pre-fetched manufacturer certificate.  <br /></td></tr>
+<tr class="memdesc:a740f78dd7b634d1c4f1c707e3d463473"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-zero when s_mfCertBuf holds a valid pre-fetched manufacturer certificate. s_mfCertBuf is shared by every instance: one reader at a time.  <br /></td></tr>
 <tr class="memitem:a94074effa8080d555c5ed621b75c1dc0" id="r_a94074effa8080d555c5ed621b75c1dc0"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94074effa8080d555c5ed621b75c1dc0">_appletMajor</a> {}</td></tr>
 <tr class="memdesc:a94074effa8080d555c5ed621b75c1dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applet major version from the last SELECT (0 = unknown → legacy channel).  <br /></td></tr>
 </table>
@@ -230,7 +234,7 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">91</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00356">_appletMajor</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00353">_cachedMfCertLen</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00346">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00347">_platform</a>, <a class="el" href="test__pr28_8cpp_source.html#l00133">logger</a>, and <a class="el" href="test__pr28_8cpp_source.html#l00134">platform</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00395">_appletMajor</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00392">_cachedMfCertLen</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00378">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00379">_platform</a>, <a class="el" href="test__host_8cpp_source.html#l00203">logger</a>, and <a class="el" href="test__host_8cpp_source.html#l00204">platform</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a72d545800d6614545f37d80741e14628">CW_SecureChannel()</a>, and <a class="el" href="#a0954f7ac239499b82b72f5561c5bb2b8">operator=()</a>.</p>
 
@@ -325,11 +329,11 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true if MAC matched and decryption succeeded, false otherwise.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>A false return indicates either tampering or a corrupted channel — the session must not be reused without renegotiation. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00666">666</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00696">696</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00346">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00045">AES_BLOCK_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00201">CW_SecureSession::aesKey</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00444">macIvForCounter()</a>, <a class="el" href="CW__Defs_8h_source.html#l00202">CW_SecureSession::macKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00064">s_apduBuf</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00066">s_dataBuf</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00065">s_macBuf</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00022">CW_Utils::secure_compare()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00378">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00388">_lastCardSw</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00045">AES_BLOCK_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00204">CW_SecureSession::aesKey</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00448">macIvForCounter()</a>, <a class="el" href="CW__Defs_8h_source.html#l00205">CW_SecureSession::macKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00064">s_apduBuf</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00066">s_dataBuf</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00065">s_macBuf</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00022">CW_Utils::secure_compare()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">aesCbcEncrypt()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>.</p>
 
 </div>
 </div>
@@ -372,16 +376,16 @@ Private Attributes</h2></td></tr>
 <p>One secure-messaging round-trip is built in five stages, reusing module- private scratch buffers (<code>s_apduBuf</code>, <code>s_macBuf</code>, <code>s_dataBuf</code>) to keep the call-site stack frame small:</p>
 <ol type="1">
 <li>Plaintext padding — ISO/IEC 9797-1 Method 2 (bit padding) is appended to <code class="param">data</code> so the length is a multiple of the AES block size.</li>
-<li>Encryption — AES-256-CBC under Kenc with a local copy of the current rolling IV, so the session IV is only written after a verified response.</li>
-<li>MAC computation — AES-CMAC over (APDU header || Lc || ciphertext) under Kmac. The MAC's last 8 bytes are prepended to the ciphertext in the outgoing APDU.</li>
-<li>Transport — the assembled APDU goes to the card; the response is structured as (MAC[8] || cipher || SW1 SW2).</li>
+<li>Encryption — AES-256-CBC under Kenc with a local copy of the current rolling IV, so the session IV only moves once a response verifies.</li>
+<li>MAC computation — raw AES-CBC-MAC (not CMAC) over (APDU header || Lc block || ciphertext) under Kmac, IV = E_Kmac(counter) on 2.x, zero on 1.6.x. The full 16-byte tag is prepended to the ciphertext in the outgoing APDU. Raw CBC-MAC is only safe here because the Lc block fixes the message length.</li>
+<li>Transport — the assembled APDU goes to the card; the response is structured as (MAC[16] || cipher || SW1 SW2).</li>
 <li>Response decryption — delegated to <a class="el" href="#a7adcde38cdd4fd85f3cb09c16f8138c2">aesCbcDecrypt</a>, which verifies the response MAC against Kmac (using the request MAC as the IV per protocol) before decrypting under Kenc.</li>
 </ol>
 <p>IV update — on success, the first 16 bytes of the response (the card's response MAC) become the new session IV (rolling IV). Every failure after the MAC counter advances clears the session, a non-9000 SW included. </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00484">484</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00492">492</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">aesCbcEncrypt()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>.</p>
 
 </div>
 </div>
@@ -435,7 +439,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>AES-CBC encrypt + MAC, send APDU, and decrypt response. </p>
-<p>Performs one secure messaging round-trip: pads and encrypts <code class="param">data</code> with Kenc using the current IV; computes a CMAC over (header || cipher) with Kmac; sends the wrapped APDU; on the response, verifies the MAC and decrypts the payload. The new IV for the next call is the first 16 bytes of the response, i.e. the card's response MAC (rolling IV).</p>
+<p>Performs one secure messaging round-trip: pads and encrypts <code class="param">data</code> with Kenc using a copy of the current IV; computes a raw AES-CBC-MAC (16-byte tag, not CMAC) over (header || Lc block || cipher) with Kmac; sends the wrapped APDU; on the response, verifies the MAC and decrypts the payload. Only then does the session IV move: the new IV is the first 16 bytes of the response, i.e. the card's response MAC (rolling IV).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">session</td><td>Secure session (Kenc / Kmac / IV). </td></tr>
@@ -449,17 +453,17 @@ Private Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the APDU was sent and the response MAC verified + decrypted successfully; false otherwise. The session is cleared (renegotiate) on an exhausted MAC counter, a MAC IV or MAC computation failure, a send-length failure, a transport failure, a bad response MAC, or any status word other than 9000. It is NOT cleared on bad parameters rejected before anything is sent.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the APDU was sent and the response MAC verified + decrypted successfully; false otherwise. The session is cleared (renegotiate) on an exhausted MAC counter, a MAC IV or MAC computation failure, a send-length failure, a transport failure (including a driver reporting more bytes than the buffer holds), a bad response MAC, or any status word other than 9000. It is NOT cleared on bad parameters (header not 4 bytes, payload too large) or a data encryption failure, both before the counter advances. <a class="el" href="#aa7f70c7b9ae7ed1edb5fbfea65fd0b1c">lastCardSw</a> gives the card's status word.</dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><code class="param">session</code> must be the output of a successful <a class="el" href="#a2561fd15dadb9c6cef938e344e645c22">mutuallyAuthenticate</a> call. </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Mutates <code>session.iv</code>. The failures listed above clear the session automatically. That includes a card error such as a wrong PIN (0x63Cn): a bare status word carries no MAC and may be forged in the NFC path, and keeping the old IV would let the card silently mis-decrypt the next command's first block. Reconnect before the next command. </dd>
 <dd>
 Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</code>, <code>s_dataBuf</code>). Not safe to call concurrently from multiple tasks; serialise at the application level. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">490</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">498</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00346">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00045">AES_BLOCK_SIZE</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00666">aesCbcDecrypt()</a>, <a class="el" href="CW__Defs_8h_source.html#l00201">CW_SecureSession::aesKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00047">APDU_LC_LEN</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__Defs_8h_source.html#l00210">CW_SecureSession::clear()</a>, <a class="el" href="CW__Defs_8h_source.html#l00077">CW_IV_SIZE</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00049">INPUT_BUFFER_LIMIT</a>, <a class="el" href="CW__Defs_8h_source.html#l00203">CW_SecureSession::iv</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00048">MAC_APDU_LEN</a>, <a class="el" href="CW__Defs_8h_source.html#l00204">CW_SecureSession::macCounter</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00444">macIvForCounter()</a>, <a class="el" href="CW__Defs_8h_source.html#l00202">CW_SecureSession::macKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00051">MAX_MAC_DATA_LEN</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00064">s_apduBuf</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00066">s_dataBuf</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00065">s_macBuf</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00052">SEND_APDU_MAX_LEN</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00378">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00388">_lastCardSw</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00045">AES_BLOCK_SIZE</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00696">aesCbcDecrypt()</a>, <a class="el" href="CW__Defs_8h_source.html#l00204">CW_SecureSession::aesKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00046">APDU_HEADER_LEN</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00047">APDU_LC_LEN</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__Defs_8h_source.html#l00220">CW_SecureSession::clear()</a>, <a class="el" href="CW__Defs_8h_source.html#l00077">CW_IV_SIZE</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00049">INPUT_BUFFER_LIMIT</a>, <a class="el" href="CW__Defs_8h_source.html#l00206">CW_SecureSession::iv</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00048">MAC_APDU_LEN</a>, <a class="el" href="CW__Defs_8h_source.html#l00207">CW_SecureSession::macCounter</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00448">macIvForCounter()</a>, <a class="el" href="CW__Defs_8h_source.html#l00205">CW_SecureSession::macKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00051">MAX_MAC_DATA_LEN</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00064">s_apduBuf</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00066">s_dataBuf</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00065">s_macBuf</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00052">SEND_APDU_MAX_LEN</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00484">aesCbcEncrypt()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">mutuallyAuthenticate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00492">aesCbcEncrypt()</a>, <a class="el" href="test__host_8cpp_source.html#l00242">check_session_clearing()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">mutuallyAuthenticate()</a>.</p>
 
 </div>
 </div>
@@ -491,7 +495,7 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00107">107</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00356">_appletMajor</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00395">_appletMajor</a>.</p>
 
 </div>
 </div>
@@ -515,7 +519,7 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00103">103</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>.</p>
 
 </div>
 </div>
@@ -562,9 +566,9 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">123</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, and <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, and <a class="el" href="platform__compat_8h_source.html#l00035">HEX</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">aesCbcEncrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00200">getCardCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01170">getManufacturerCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00281">openSecureChannel()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">selectApdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00201">getCardCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01198">getManufacturerCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00282">openSecureChannel()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">selectApdu()</a>.</p>
 
 </div>
 </div>
@@ -611,7 +615,7 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00248">248</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00249">249</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
 </div>
 </div>
@@ -645,9 +649,11 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00200">200</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00201">201</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00346">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00350">_lastNonce</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00038">GETCARDCERTIFICATE_IN_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00040">RANDOM_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00027">RESPONSE_GETCARDCERTIFICATE_IN_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00034">RESPONSE_STATUS_WORDS_IN_BYTES</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00378">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00385">_haveNonce</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00382">_lastNonce</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00038">GETCARDCERTIFICATE_IN_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00040">RANDOM_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00027">RESPONSE_GETCARDCERTIFICATE_IN_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00034">RESPONSE_STATUS_WORDS_IN_BYTES</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00583">check_transport_overreport()</a>.</p>
 
 </div>
 </div>
@@ -680,11 +686,11 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false if APDU fails or buffer too small. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01170">1170</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01198">1198</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__Defs_8h_source.html#l00168">CW_MANUF_CERT_MAX_BYTES</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00031">RESPONSE_GETMANUFACTURERCERT_PAGE_IN_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00034">RESPONSE_STATUS_WORDS_IN_BYTES</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__Defs_8h_source.html#l00171">CW_MANUF_CERT_MAX_BYTES</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00031">RESPONSE_GETMANUFACTURERCERT_PAGE_IN_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00034">RESPONSE_STATUS_WORDS_IN_BYTES</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l01266">preFetchManufacturerCert()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01299">verifyCertificateChain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l01294">preFetchManufacturerCert()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01327">verifyCertificateChain()</a>.</p>
 
 </div>
 </div>
@@ -708,7 +714,41 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00107">107</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>.</p>
+
+</div>
+</div>
+<a id="aa7f70c7b9ae7ed1edb5fbfea65fd0b1c" name="aa7f70c7b9ae7ed1edb5fbfea65fd0b1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7f70c7b9ae7ed1edb5fbfea65fd0b1c">&#9670;&#160;</a></span>lastCardSw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t CW_SecureChannel::lastCardSw </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Status word of the last <a class="el" href="#ad36597824b83c7a110f369a99d32d6fe">aesCbcEncrypt</a> exchange. </p>
+<p>The inner SW when the response MAC verified, otherwise the bare outer SW (which carries no MAC: an NFC man-in-the-middle can forge it), or 0 when no SW was received (transport, MAC or local failure). Use it to tell a wrong PIN (63Cx, x = tries left) from other failures. </p>
+
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00117">117</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00388">_lastCardSw</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00348">check_last_card_sw()</a>, and <a class="el" href="test__host_8cpp_source.html#l00326">check_rolling_iv()</a>.</p>
 
 </div>
 </div>
@@ -742,11 +782,11 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 <p>MAC IV for the current counter (zero on 1.6.x). </p>
 <dl class="section return"><dt>Returns</dt><dd>false if AES failed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00444">444</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00448">448</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00356">_appletMajor</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00346">_crypto</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00045">AES_BLOCK_SIZE</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00035">APPLET_MAJOR_V2</a>, <a class="el" href="CW__Defs_8h_source.html#l00204">CW_SecureSession::macCounter</a>, and <a class="el" href="CW__Defs_8h_source.html#l00202">CW_SecureSession::macKey</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00395">_appletMajor</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00378">_crypto</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00045">AES_BLOCK_SIZE</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00035">APPLET_MAJOR_V2</a>, <a class="el" href="CW__Defs_8h_source.html#l00207">CW_SecureSession::macCounter</a>, <a class="el" href="CW__Defs_8h_source.html#l00205">CW_SecureSession::macKey</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00666">aesCbcDecrypt()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">aesCbcEncrypt()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00696">aesCbcDecrypt()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>.</p>
 
 </div>
 </div>
@@ -809,7 +849,7 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false if ECDH failed, the card's challenge response did not match, or any APDU exchange failed.</dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><a class="el" href="#a1e8132bd74fe103ee41ab6c0e449b446">openSecureChannel</a> must have been called and returned true. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>On true: <code class="param">session</code> has Kenc, Kmac, and rolling IV ready for <a class="el" href="#ad36597824b83c7a110f369a99d32d6fe">aesCbcEncrypt</a>. On false: <code class="param">session</code> is left untouched and must not be used. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>On true: <code class="param">session</code> has Kenc, Kmac, and rolling IV ready for <a class="el" href="#ad36597824b83c7a110f369a99d32d6fe">aesCbcEncrypt</a>. On false: <code class="param">session</code> is cleared. </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>All ephemeral key material in the caller's stack (<code class="param">clientPrivateKey</code>, <code class="param">salt</code>) must be wiped after this call.</dd></dl>
 <p>Cryptographic flow:</p><ol type="1">
 <li>Compute the ECDH shared secret S = ECDH(clientPrivateKey,
@@ -824,9 +864,11 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </ol>
 <p>Any failure leaves <code class="param">session</code> cleared. </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">348</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">350</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00356">_appletMajor</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00346">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">aesCbcEncrypt()</a>, <a class="el" href="CW__Defs_8h_source.html#l00201">CW_SecureSession::aesKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00035">APPLET_MAJOR_V2</a>, <a class="el" href="CW__Defs_8h_source.html#l00210">CW_SecureSession::clear()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00041">COMMON_PAIRING_DATA</a>, <a class="el" href="CW__Defs_8h_source.html#l00075">CW_AESKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00077">CW_IV_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00076">CW_MACKEY_SIZE</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00050">ENC_BUF_MAX_LEN</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__Defs_8h_source.html#l00203">CW_SecureSession::iv</a>, <a class="el" href="CW__Defs_8h_source.html#l00204">CW_SecureSession::macCounter</a>, <a class="el" href="CW__Defs_8h_source.html#l00202">CW_SecureSession::macKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00033">MUTUALAUTH_CHALLENGE_IN_BYTES</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00022">CW_Utils::secure_compare()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00395">_appletMajor</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00378">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>, <a class="el" href="CW__Defs_8h_source.html#l00204">CW_SecureSession::aesKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00035">APPLET_MAJOR_V2</a>, <a class="el" href="CW__Defs_8h_source.html#l00220">CW_SecureSession::clear()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00041">COMMON_PAIRING_DATA</a>, <a class="el" href="CW__Defs_8h_source.html#l00075">CW_AESKEY_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00077">CW_IV_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00076">CW_MACKEY_SIZE</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00050">ENC_BUF_MAX_LEN</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__Defs_8h_source.html#l00206">CW_SecureSession::iv</a>, <a class="el" href="CW__Defs_8h_source.html#l00207">CW_SecureSession::macCounter</a>, <a class="el" href="CW__Defs_8h_source.html#l00205">CW_SecureSession::macKey</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00033">MUTUALAUTH_CHALLENGE_IN_BYTES</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00022">CW_Utils::secure_compare()</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00375">check_mutual_auth_ecdh_failure()</a>.</p>
 
 </div>
 </div>
@@ -874,9 +916,11 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 <dl class="section pre"><dt>Precondition</dt><dd><a class="el" href="#a7afa1f7bbd9c0e45069893b00883fd11">selectApdu</a> must have been called successfully. </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd><code class="param">clientPrivateKey</code> is sensitive — the caller MUST wipe it via <a class="el" href="classCW__Utils.html#a62a40b0e4577c7d716caf48016b40cb2">CW_Utils::secure_wipe</a> on every exit path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00281">281</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00282">282</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00346">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00043">CLIENT_PUBLIC_KEY_SIZE</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00037">OPENSECURECHANNEL_SALT_IN_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00032">RESPONSE_OPENSECURECHANNEL_IN_BYTES</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00378">_crypto</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00043">CLIENT_PUBLIC_KEY_SIZE</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00037">OPENSECURECHANNEL_SALT_IN_BYTES</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00032">RESPONSE_OPENSECURECHANNEL_IN_BYTES</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00583">check_transport_overreport()</a>.</p>
 
 </div>
 </div>
@@ -934,16 +978,28 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01090">1090</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p>Parse a DER ECDSA signature into raw r[32] || s[32]. </p>
+<p>Strict: the SEQUENCE must end exactly after s, and each INTEGER must be 1-33 bytes (33 only with the 0x00 sign pad) and non-zero.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">der</td><td>DER signature (SEQUENCE { INTEGER r, INTEGER s }). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">derLen</td><td>Bytes available at <code class="param">der</code> (the SEQUENCE may be shorter). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">raw64</td><td>64-byte output, zeroed on failure. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if well formed with r, s != 0. </dd></dl>
 
-<p class="reference">References <a class="el" href="CW__Utils_8cpp_source.html#l00050">CW_Utils::safe_memcpy()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01160">1160</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l01154">verifyEcdsaSha256()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8cpp_source.html#l01129">derIntTo32()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00549">check_parsers()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00764">CryptnoxWallet::extractRawSignature()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01182">verifyEcdsaSha256()</a>.</p>
 
 </div>
 </div>
@@ -966,9 +1022,9 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 <p>The Cryptnox card state machine advances after GET_CARD_CERTIFICATE (INS=F8) and will not respond to GET_MANUFACTURER_CERTIFICATE (INS=F7) after that point. Call this method immediately after <a class="el" href="#a7afa1f7bbd9c0e45069893b00883fd11" title="Send the SELECT APDU to activate the Cryptnox application.">selectApdu()</a> and before <a class="el" href="#a72983a22674a33744054095eb7e9d3f9" title="Retrieve the card&#39;s ephemeral public key via GET CARD CERTIFICATE.">getCardCertificate()</a> so that <a class="el" href="#a8368b07ac2f5885dbe68a4ac5e2973b9" title="Verify the full card certificate chain against the trusted CA.">verifyCertificateChain()</a> can use the cached copy without an APDU.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if the certificate was fetched and cached, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01266">1266</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01294">1294</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00353">_cachedMfCertLen</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01170">getManufacturerCertificate()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00069">s_mfCertBuf</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00392">_cachedMfCertLen</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01198">getManufacturerCertificate()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00069">s_mfCertBuf</a>.</p>
 
 </div>
 </div>
@@ -992,7 +1048,7 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00115">115</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>.</p>
 
 </div>
 </div>
@@ -1015,7 +1071,7 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00111">111</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>.</p>
 
 </div>
 </div>
@@ -1035,11 +1091,14 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </div><div class="memdoc">
 
 <p>Send the SELECT APDU to activate the Cryptnox application. </p>
-<p>Also records the applet major version (SELECT byte 1), which gates the 2.0 channel features: the anti-replay MAC counter and the mutual-auth proof. </p><dl class="section return"><dt>Returns</dt><dd>true on success, false otherwise. </dd></dl>
+<p>Also records the applet major version (SELECT byte 1), which gates the 2.0 channel features: the anti-replay MAC counter and the mutual-auth proof.</p>
+<p>On 1.6.x the response MAC uses a zero IV and no counter, so a response recorded earlier in the same session can be replayed for a later command (only its first block decrypts wrongly). That is a protocol limit: build with <code>-DCW_MIN_APPLET_MAJOR=2</code> wherever only 2.x cards are deployed. </p><dl class="section return"><dt>Returns</dt><dd>true on success, false otherwise. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">158</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00356">_appletMajor</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00344">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__Defs_8h_source.html#l00264">CW_MIN_APPLET_MAJOR</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00029">RESPONSE_SELECT_IN_BYTES</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00034">RESPONSE_STATUS_WORDS_IN_BYTES</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00395">_appletMajor</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00376">_driver</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__Defs_8h_source.html#l00287">CW_MIN_APPLET_MAJOR</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00029">RESPONSE_SELECT_IN_BYTES</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00034">RESPONSE_STATUS_WORDS_IN_BYTES</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00583">check_transport_overreport()</a>.</p>
 
 </div>
 </div>
@@ -1093,9 +1152,9 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </ol>
 <p>Both signatures are SHA-256-then-ECDSA over the relevant TBS bytes. Any TLV parsing error short-circuits with <a class="el" href="CW__Defs_8h.html#a3c7163177e0aa80127ec2c2dba1295b0">CW_CERT_FORMAT_ERROR</a> rather than touching the verifier — DER parsing is the largest attack surface here and is independently fuzzed (see <span class="tt">fuzz/fuzz_der.cpp</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01299">1299</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01327">1327</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00353">_cachedMfCertLen</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00350">_lastNonce</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00345">_logger</a>, <a class="el" href="CW__Defs_8h_source.html#l00162">CW_CERT_CARD_SIG_INVALID</a>, <a class="el" href="CW__Defs_8h_source.html#l00160">CW_CERT_FORMAT_ERROR</a>, <a class="el" href="CW__Defs_8h_source.html#l00164">CW_CERT_KEY_NOT_FOUND</a>, <a class="el" href="CW__Defs_8h_source.html#l00163">CW_CERT_MANUF_SIG_INVALID</a>, <a class="el" href="CW__Defs_8h_source.html#l00161">CW_CERT_NONCE_MISMATCH</a>, <a class="el" href="CW__Defs_8h_source.html#l00156">CW_CERT_NONCE_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00159">CW_CERT_OK</a>, <a class="el" href="CW__TrustedKeys_8h_source.html#l00046">CW_TRUSTED_CA_COUNT</a>, <a class="el" href="CW__TrustedKeys_8h_source.html#l00050">CW_TRUSTED_CA_KEYS</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00863">derWalkMfCert()</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01170">getManufacturerCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00069">s_mfCertBuf</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00022">CW_Utils::secure_compare()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01154">verifyEcdsaSha256()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00392">_cachedMfCertLen</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00385">_haveNonce</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00382">_lastNonce</a>, <a class="el" href="CW__SecureChannel_8h_source.html#l00377">_logger</a>, <a class="el" href="CW__Defs_8h_source.html#l00165">CW_CERT_CARD_SIG_INVALID</a>, <a class="el" href="CW__Defs_8h_source.html#l00163">CW_CERT_FORMAT_ERROR</a>, <a class="el" href="CW__Defs_8h_source.html#l00167">CW_CERT_KEY_NOT_FOUND</a>, <a class="el" href="CW__Defs_8h_source.html#l00166">CW_CERT_MANUF_SIG_INVALID</a>, <a class="el" href="CW__Defs_8h_source.html#l00164">CW_CERT_NONCE_MISMATCH</a>, <a class="el" href="CW__Defs_8h_source.html#l00159">CW_CERT_NONCE_SIZE</a>, <a class="el" href="CW__Defs_8h_source.html#l00162">CW_CERT_OK</a>, <a class="el" href="CW__TrustedKeys_8h_source.html#l00046">CW_TRUSTED_CA_COUNT</a>, <a class="el" href="CW__TrustedKeys_8h_source.html#l00055">CW_TRUSTED_CA_KEYS</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00895">derWalkMfCert()</a>, <a class="el" href="platform__compat_8h_source.html#l00042">F</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01198">getManufacturerCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00069">s_mfCertBuf</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00022">CW_Utils::secure_compare()</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01182">verifyEcdsaSha256()</a>.</p>
 
 </div>
 </div>
@@ -1141,11 +1200,11 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01154">1154</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8cpp_source.html#l01182">1182</a> of file <a class="el" href="CW__SecureChannel_8cpp_source.html">CW_SecureChannel.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00346">_crypto</a>, <a class="el" href="CW__Defs_8h_source.html#l00184">CW_CURVE_SECP256R1</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01090">parseDerSigToRaw()</a>.</p>
+<p class="reference">References <a class="el" href="CW__SecureChannel_8h_source.html#l00378">_crypto</a>, <a class="el" href="CW__Defs_8h_source.html#l00187">CW_CURVE_SECP256R1</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01160">parseDerSigToRaw()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l01299">verifyCertificateChain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l01327">verifyCertificateChain()</a>.</p>
 
 </div>
 </div>
@@ -1172,9 +1231,9 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p>Applet major version from the last SELECT (0 = unknown → legacy channel). </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00356">356</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00395">395</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8h_source.html#l00107">appletMajor()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00444">macIvForCounter()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">mutuallyAuthenticate()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">selectApdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8h_source.html#l00107">appletMajor()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00448">macIvForCounter()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">mutuallyAuthenticate()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">selectApdu()</a>.</p>
 
 </div>
 </div>
@@ -1198,11 +1257,11 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 </table>
 </div><div class="memdoc">
 
-<p>Non-zero when s_mfCertBuf holds a valid pre-fetched manufacturer certificate. </p>
+<p>Non-zero when s_mfCertBuf holds a valid pre-fetched manufacturer certificate. s_mfCertBuf is shared by every instance: one reader at a time. </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00353">353</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00392">392</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01266">preFetchManufacturerCert()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01299">verifyCertificateChain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01294">preFetchManufacturerCert()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01327">verifyCertificateChain()</a>.</p>
 
 </div>
 </div>
@@ -1228,9 +1287,9 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p>Crypto operations (AES, SHA, ECDH, RNG). </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00346">346</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00378">378</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00666">aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">aesCbcEncrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00200">getCardCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00444">macIvForCounter()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">mutuallyAuthenticate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00281">openSecureChannel()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01154">verifyEcdsaSha256()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00696">aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00201">getCardCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00448">macIvForCounter()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">mutuallyAuthenticate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00282">openSecureChannel()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01182">verifyEcdsaSha256()</a>.</p>
 
 </div>
 </div>
@@ -1256,9 +1315,65 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p>NFC transport for APDU exchange. </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00344">344</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00376">376</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">aesCbcEncrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00103">begin()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00200">getCardCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01170">getManufacturerCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00107">inListPassiveTarget()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00281">openSecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00115">printFirmwareVersion()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00111">resetReader()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">selectApdu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00103">begin()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00201">getCardCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01198">getManufacturerCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00107">inListPassiveTarget()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00282">openSecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00115">printFirmwareVersion()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00111">resetReader()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">selectApdu()</a>.</p>
+
+</div>
+</div>
+<a id="a2831d1902f4a1f8093939359b10ba673" name="a2831d1902f4a1f8093939359b10ba673"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2831d1902f4a1f8093939359b10ba673">&#9670;&#160;</a></span>_haveNonce</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CW_SecureChannel::_haveNonce {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True between <a class="el" href="#a72983a22674a33744054095eb7e9d3f9" title="Retrieve the card&#39;s ephemeral public key via GET CARD CERTIFICATE.">getCardCertificate()</a> and the <a class="el" href="#a8368b07ac2f5885dbe68a4ac5e2973b9" title="Verify the full card certificate chain against the trusted CA.">verifyCertificateChain()</a> that consumes the nonce. </p>
+
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00385">385</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00201">getCardCertificate()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01327">verifyCertificateChain()</a>.</p>
+
+</div>
+</div>
+<a id="a588e75ab943c6bd6bdea03f2459cc46c" name="a588e75ab943c6bd6bdea03f2459cc46c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a588e75ab943c6bd6bdea03f2459cc46c">&#9670;&#160;</a></span>_lastCardSw</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t CW_SecureChannel::_lastCardSw {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>See <a class="el" href="#aa7f70c7b9ae7ed1edb5fbfea65fd0b1c">lastCardSw</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00388">388</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00696">aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>, and <a class="el" href="CW__SecureChannel_8h_source.html#l00117">lastCardSw()</a>.</p>
 
 </div>
 </div>
@@ -1284,9 +1399,9 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p>Nonce sent in the last <a class="el" href="#a72983a22674a33744054095eb7e9d3f9" title="Retrieve the card&#39;s ephemeral public key via GET CARD CERTIFICATE.">getCardCertificate()</a> call; checked in <a class="el" href="#a8368b07ac2f5885dbe68a4ac5e2973b9" title="Verify the full card certificate chain against the trusted CA.">verifyCertificateChain()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00350">350</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00382">382</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00200">getCardCertificate()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01299">verifyCertificateChain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00201">getCardCertificate()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01327">verifyCertificateChain()</a>.</p>
 
 </div>
 </div>
@@ -1312,9 +1427,9 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p>Logging interface. </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00345">345</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00377">377</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00666">aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">aesCbcEncrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00200">getCardCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01170">getManufacturerCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">mutuallyAuthenticate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00281">openSecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">selectApdu()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01299">verifyCertificateChain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00696">aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">aesCbcEncrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00123">checkStatusWord()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00201">getCardCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l01198">getManufacturerCertificate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">mutuallyAuthenticate()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00282">openSecureChannel()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00158">selectApdu()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l01327">verifyCertificateChain()</a>.</p>
 
 </div>
 </div>
@@ -1340,7 +1455,7 @@ Reuses module-private static buffers (<code>s_apduBuf</code>, <code>s_macBuf</co
 
 <p>Platform abstraction (sleep_ms). </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00347">347</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__SecureChannel_8h_source.html#l00379">379</a> of file <a class="el" href="CW__SecureChannel_8h_source.html">CW_SecureChannel.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00091">CW_SecureChannel()</a>.</p>
 

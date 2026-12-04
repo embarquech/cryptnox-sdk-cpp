@@ -103,6 +103,10 @@ $(function(){initNavTree('structCW__SecureSession.html','','structCW__SecureSess
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aca8e13c552b9d4b5572e7fa9dc9b0921" id="r_aca8e13c552b9d4b5572e7fa9dc9b0921"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca8e13c552b9d4b5572e7fa9dc9b0921">CW_SecureSession</a> ()=default</td></tr>
 <tr class="memdesc:aca8e13c552b9d4b5572e7fa9dc9b0921"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero-initialise all session keys, IV and counter.  <br /></td></tr>
+<tr class="memitem:ae22744ac03b9b67486ce1736512b22f2" id="r_ae22744ac03b9b67486ce1736512b22f2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae22744ac03b9b67486ce1736512b22f2">~CW_SecureSession</a> ()</td></tr>
+<tr class="memdesc:ae22744ac03b9b67486ce1736512b22f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wipes the keys when the session goes out of scope.  <br /></td></tr>
+<tr class="memitem:a0efeebe269deeb5cb2aabf0c15fba592" id="r_a0efeebe269deeb5cb2aabf0c15fba592"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0efeebe269deeb5cb2aabf0c15fba592">CW_SecureSession</a> (const <a class="el" href="structCW__SecureSession.html">CW_SecureSession</a> &amp;)=delete</td></tr>
+<tr class="memitem:af5f0d52707291b92d3c474821e468e39" id="r_af5f0d52707291b92d3c474821e468e39"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structCW__SecureSession.html">CW_SecureSession</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5f0d52707291b92d3c474821e468e39">operator=</a> (const <a class="el" href="structCW__SecureSession.html">CW_SecureSession</a> &amp;)=delete</td></tr>
 <tr class="memitem:a4cc397558babedde4c0f070fb2763836" id="r_a4cc397558babedde4c0f070fb2763836"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4cc397558babedde4c0f070fb2763836">clear</a> ()</td></tr>
 <tr class="memdesc:a4cc397558babedde4c0f070fb2763836"><td class="mdescLeft">&#160;</td><td class="mdescRight">Securely clear all session keys and IV.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -117,10 +121,10 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><p>Holds cryptographic session state for reentrant secure channel operations. </p>
 <p>Encapsulates all session-specific cryptographic material (Kenc, Kmac, rolling IV), allowing functions to be reentrant by passing session state as a parameter. </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00200">200</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00203">203</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aca8e13c552b9d4b5572e7fa9dc9b0921" name="aca8e13c552b9d4b5572e7fa9dc9b0921"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca8e13c552b9d4b5572e7fa9dc9b0921">&#9670;&#160;</a></span>CW_SecureSession()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aca8e13c552b9d4b5572e7fa9dc9b0921">&#9670;&#160;</a></span>CW_SecureSession() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -143,6 +147,66 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Zero-initialise all session keys, IV and counter. </p>
+
+<p class="reference">Referenced by <a class="el" href="#a0efeebe269deeb5cb2aabf0c15fba592">CW_SecureSession()</a>, and <a class="el" href="#af5f0d52707291b92d3c474821e468e39">operator=()</a>.</p>
+
+</div>
+</div>
+<a id="ae22744ac03b9b67486ce1736512b22f2" name="ae22744ac03b9b67486ce1736512b22f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae22744ac03b9b67486ce1736512b22f2">&#9670;&#160;</a></span>~CW_SecureSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">CW_SecureSession::~CW_SecureSession </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wipes the keys when the session goes out of scope. </p>
+
+<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00213">213</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
+
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00220">clear()</a>.</p>
+
+</div>
+</div>
+<a id="a0efeebe269deeb5cb2aabf0c15fba592" name="a0efeebe269deeb5cb2aabf0c15fba592"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0efeebe269deeb5cb2aabf0c15fba592">&#9670;&#160;</a></span>CW_SecureSession() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">CW_SecureSession::CW_SecureSession </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structCW__SecureSession.html">CW_SecureSession</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="#aca8e13c552b9d4b5572e7fa9dc9b0921">CW_SecureSession()</a>.</p>
 
 </div>
 </div>
@@ -172,11 +236,38 @@ Public Attributes</h2></td></tr>
 
 <p>Securely clear all session keys and IV. </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00210">210</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00220">220</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00201">aesKey</a>, <a class="el" href="CW__Defs_8h_source.html#l00203">iv</a>, <a class="el" href="CW__Defs_8h_source.html#l00204">macCounter</a>, <a class="el" href="CW__Defs_8h_source.html#l00202">macKey</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
+<p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00204">aesKey</a>, <a class="el" href="CW__Defs_8h_source.html#l00206">iv</a>, <a class="el" href="CW__Defs_8h_source.html#l00207">macCounter</a>, <a class="el" href="CW__Defs_8h_source.html#l00205">macKey</a>, and <a class="el" href="CW__Utils_8cpp_source.html#l00037">CW_Utils::secure_wipe()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00096">CryptnoxWallet::connect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00221">CryptnoxWallet::disconnect()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">CW_SecureChannel::mutuallyAuthenticate()</a>, and <a class="el" href="test__pr28_8cpp_source.html#l00136">openSession()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00154">CryptnoxWallet::connect()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00279">CryptnoxWallet::disconnect()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">CW_SecureChannel::mutuallyAuthenticate()</a>, <a class="el" href="test__host_8cpp_source.html#l00206">openSession()</a>, and <a class="el" href="CW__Defs_8h_source.html#l00213">~CW_SecureSession()</a>.</p>
+
+</div>
+</div>
+<a id="af5f0d52707291b92d3c474821e468e39" name="af5f0d52707291b92d3c474821e468e39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5f0d52707291b92d3c474821e468e39">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structCW__SecureSession.html">CW_SecureSession</a> &amp; CW_SecureSession::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structCW__SecureSession.html">CW_SecureSession</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="#aca8e13c552b9d4b5572e7fa9dc9b0921">CW_SecureSession()</a>.</p>
 
 </div>
 </div>
@@ -194,9 +285,9 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>AES-256 session encryption key (Kenc) </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00201">201</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00204">204</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00666">CW_SecureChannel::aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="CW__Defs_8h_source.html#l00210">clear()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00143">isCleared()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00545">CryptnoxWallet::isSecureChannelOpen()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">CW_SecureChannel::mutuallyAuthenticate()</a>, and <a class="el" href="test__pr28_8cpp_source.html#l00136">openSession()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00696">CW_SecureChannel::aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="test__host_8cpp_source.html#l00736">check_disconnect()</a>, <a class="el" href="CW__Defs_8h_source.html#l00220">clear()</a>, <a class="el" href="test__host_8cpp_source.html#l00213">isCleared()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00587">CryptnoxWallet::isSecureChannelOpen()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">CW_SecureChannel::mutuallyAuthenticate()</a>, and <a class="el" href="test__host_8cpp_source.html#l00206">openSession()</a>.</p>
 
 </div>
 </div>
@@ -213,9 +304,9 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Current AES-CBC IV (rolling IV) </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00203">203</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00206">206</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00172">check_session_clearing()</a>, <a class="el" href="CW__Defs_8h_source.html#l00210">clear()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">CW_SecureChannel::mutuallyAuthenticate()</a>, and <a class="el" href="test__pr28_8cpp_source.html#l00136">openSession()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="test__host_8cpp_source.html#l00326">check_rolling_iv()</a>, <a class="el" href="CW__Defs_8h_source.html#l00220">clear()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">CW_SecureChannel::mutuallyAuthenticate()</a>, and <a class="el" href="test__host_8cpp_source.html#l00206">openSession()</a>.</p>
 
 </div>
 </div>
@@ -232,9 +323,9 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>GAP-01 anti-replay counter (applet 2.0+): +1 per wrapped command, folded into both MACs, never sent </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00204">204</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00207">207</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00172">check_session_clearing()</a>, <a class="el" href="CW__Defs_8h_source.html#l00210">clear()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00143">isCleared()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00444">CW_SecureChannel::macIvForCounter()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">CW_SecureChannel::mutuallyAuthenticate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="test__host_8cpp_source.html#l00326">check_rolling_iv()</a>, <a class="el" href="test__host_8cpp_source.html#l00242">check_session_clearing()</a>, <a class="el" href="CW__Defs_8h_source.html#l00220">clear()</a>, <a class="el" href="test__host_8cpp_source.html#l00213">isCleared()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00448">CW_SecureChannel::macIvForCounter()</a>, and <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">CW_SecureChannel::mutuallyAuthenticate()</a>.</p>
 
 </div>
 </div>
@@ -251,9 +342,9 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>AES-256 session MAC key (Kmac) </p>
 
-<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00202">202</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Defs_8h_source.html#l00205">205</a> of file <a class="el" href="CW__Defs_8h_source.html">CW_Defs.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00666">CW_SecureChannel::aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00490">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="CW__Defs_8h_source.html#l00210">clear()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00143">isCleared()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00444">CW_SecureChannel::macIvForCounter()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00348">CW_SecureChannel::mutuallyAuthenticate()</a>, and <a class="el" href="test__pr28_8cpp_source.html#l00136">openSession()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__SecureChannel_8cpp_source.html#l00696">CW_SecureChannel::aesCbcDecrypt()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00498">CW_SecureChannel::aesCbcEncrypt()</a>, <a class="el" href="CW__Defs_8h_source.html#l00220">clear()</a>, <a class="el" href="test__host_8cpp_source.html#l00213">isCleared()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00448">CW_SecureChannel::macIvForCounter()</a>, <a class="el" href="CW__SecureChannel_8cpp_source.html#l00350">CW_SecureChannel::mutuallyAuthenticate()</a>, and <a class="el" href="test__host_8cpp_source.html#l00206">openSession()</a>.</p>
 
 </div>
 </div>

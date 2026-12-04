@@ -101,8 +101,8 @@ $(function(){initNavTree('classCW__Tron.html','','classCW__Tron-members'); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a9a70cde3a3b000c99e836b89efa353b2" id="r_a9a70cde3a3b000c99e836b89efa353b2"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a70cde3a3b000c99e836b89efa353b2">addressBytesFromPublicKey</a> (const uint8_t *publicKey64, uint8_t *out)</td></tr>
-<tr class="memdesc:a9a70cde3a3b000c99e836b89efa353b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derive the raw 21-byte TRON address from an uncompressed public key.  <br /></td></tr>
+<tr class="memitem:ab4659db24ce2c058fde50293a7a84ab8" id="r_ab4659db24ce2c058fde50293a7a84ab8"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4659db24ce2c058fde50293a7a84ab8">addressBytesFromPublicKey</a> (const uint8_t *publicKey64, size_t publicKeyLen, uint8_t *out)</td></tr>
+<tr class="memdesc:ab4659db24ce2c058fde50293a7a84ab8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derive the raw 21-byte TRON address from an uncompressed public key.  <br /></td></tr>
 <tr class="memitem:a186051765fe17b0b1526bb5f2d7d7477" id="r_a186051765fe17b0b1526bb5f2d7d7477"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a186051765fe17b0b1526bb5f2d7d7477">addressFromPublicKey</a> (const uint8_t *publicKey64, <a class="el" href="classCW__CryptoProvider.html">CW_CryptoProvider</a> &amp;crypto, char *out, size_t outSize)</td></tr>
 <tr class="memdesc:a186051765fe17b0b1526bb5f2d7d7477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derive the Base58Check TRON address from an uncompressed public key.  <br /></td></tr>
 <tr class="memitem:ab7df0ef41ab92e059ac170d24b45f213" id="r_ab7df0ef41ab92e059ac170d24b45f213"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7df0ef41ab92e059ac170d24b45f213">encodeAddress</a> (const uint8_t *addressBytes, <a class="el" href="classCW__CryptoProvider.html">CW_CryptoProvider</a> &amp;crypto, char *out, size_t outSize)</td></tr>
@@ -118,8 +118,8 @@ Static Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CW__Tron_8h_source.html#l00080">80</a> of file <a class="el" href="CW__Tron_8h_source.html">CW_Tron.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a9a70cde3a3b000c99e836b89efa353b2" name="a9a70cde3a3b000c99e836b89efa353b2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a70cde3a3b000c99e836b89efa353b2">&#9670;&#160;</a></span>addressBytesFromPublicKey()</h2>
+<a id="ab4659db24ce2c058fde50293a7a84ab8" name="ab4659db24ce2c058fde50293a7a84ab8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4659db24ce2c058fde50293a7a84ab8">&#9670;&#160;</a></span>addressBytesFromPublicKey()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -131,6 +131,11 @@ Static Public Member Functions</h2></td></tr>
           <td class="memname">bool CW_Tron::addressBytesFromPublicKey </td>
           <td>(</td>
           <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>publicKey64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>publicKeyLen</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -150,17 +155,18 @@ Static Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">publicKey64</td><td>64-byte public key (X||Y, no <code>0x04</code> prefix). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">publicKeyLen</td><td>Length of <code class="param">publicKey64</code>; must be 64. A 65-byte SEC1 key (as the generic <a class="el" href="classCryptnoxWallet.html#a4a250b97782d932a604ec45ce7a87bc3">CryptnoxWallet::getPublicKey</a> returns) is refused: strip the <code>0x04</code> first. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>21-byte output buffer. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true on success, false if either pointer is <code>NULL</code>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true on success, false if a pointer is <code>NULL</code> or the length is not 64. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="CW__Tron_8cpp_source.html#l00281">281</a> of file <a class="el" href="CW__Tron_8cpp_source.html">CW_Tron.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="CW__Tron_8h_source.html#l00048">CW_TRON_ADDRESS_PREFIX</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00050">ETH_ADDRESS_BYTES</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00157">keccak256()</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00046">KECCAK_DIGEST_BYTES</a>, and <a class="el" href="CW__Tron_8cpp_source.html#l00051">PUBLIC_KEY_BYTES</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__Tron_8cpp_source.html#l00316">addressFromPublicKey()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__Tron_8cpp_source.html#l00319">addressFromPublicKey()</a>.</p>
 
 </div>
 </div>
@@ -202,7 +208,7 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Derive the Base58Check TRON address from an uncompressed public key. </p>
-<p>Convenience wrapper: <a class="el" href="#a9a70cde3a3b000c99e836b89efa353b2">addressBytesFromPublicKey</a> followed by <a class="el" href="#ab7df0ef41ab92e059ac170d24b45f213">encodeAddress</a>.</p>
+<p>Convenience wrapper: <a class="el" href="#ab4659db24ce2c058fde50293a7a84ab8">addressBytesFromPublicKey</a> followed by <a class="el" href="#ab7df0ef41ab92e059ac170d24b45f213">encodeAddress</a>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">publicKey64</td><td>64-byte public key (X||Y, no <code>0x04</code> prefix). </td></tr>
@@ -214,9 +220,9 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false on bad arguments or hash failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__Tron_8cpp_source.html#l00316">316</a> of file <a class="el" href="CW__Tron_8cpp_source.html">CW_Tron.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Tron_8cpp_source.html#l00319">319</a> of file <a class="el" href="CW__Tron_8cpp_source.html">CW_Tron.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__Tron_8cpp_source.html#l00281">addressBytesFromPublicKey()</a>, <a class="el" href="CW__Tron_8h_source.html#l00045">CW_TRON_ADDRESS_BYTES</a>, and <a class="el" href="CW__Tron_8cpp_source.html#l00297">encodeAddress()</a>.</p>
+<p class="reference">References <a class="el" href="CW__Tron_8cpp_source.html#l00281">addressBytesFromPublicKey()</a>, <a class="el" href="CW__Tron_8h_source.html#l00045">CW_TRON_ADDRESS_BYTES</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00300">encodeAddress()</a>, and <a class="el" href="CW__Tron_8cpp_source.html#l00051">PUBLIC_KEY_BYTES</a>.</p>
 
 </div>
 </div>
@@ -264,9 +270,9 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the address is valid and <code class="param">out</code> was written, false otherwise (<code class="param">out</code> is then left untouched). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__Tron_8cpp_source.html#l00325">325</a> of file <a class="el" href="CW__Tron_8cpp_source.html">CW_Tron.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Tron_8cpp_source.html#l00328">328</a> of file <a class="el" href="CW__Tron_8cpp_source.html">CW_Tron.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="CW__Tron_8cpp_source.html#l00235">base58_decode_payload()</a>, <a class="el" href="CW__Tron_8h_source.html#l00045">CW_TRON_ADDRESS_BYTES</a>, <a class="el" href="CW__Tron_8h_source.html#l00048">CW_TRON_ADDRESS_PREFIX</a>, <a class="el" href="CW__Tron_8h_source.html#l00051">CW_TRON_ADDRESS_STR_LEN</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00022">CW_Utils::secure_compare()</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00266">tron_checksum()</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00044">TRON_CHECKSUM_BYTES</a>, and <a class="el" href="CW__Tron_8cpp_source.html#l00045">TRON_PAYLOAD_BYTES</a>.</p>
+<p class="reference">References <a class="el" href="CW__Tron_8cpp_source.html#l00235">base58_decode_payload()</a>, <a class="el" href="CW__Tron_8h_source.html#l00045">CW_TRON_ADDRESS_BYTES</a>, <a class="el" href="CW__Tron_8h_source.html#l00048">CW_TRON_ADDRESS_PREFIX</a>, <a class="el" href="CW__Tron_8h_source.html#l00051">CW_TRON_ADDRESS_STR_LEN</a>, <a class="el" href="CW__Tron_8h_source.html#l00054">CW_TRON_ADDRESS_STR_SIZE</a>, <a class="el" href="CW__Utils_8cpp_source.html#l00022">CW_Utils::secure_compare()</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00266">tron_checksum()</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00044">TRON_CHECKSUM_BYTES</a>, and <a class="el" href="CW__Tron_8cpp_source.html#l00045">TRON_PAYLOAD_BYTES</a>.</p>
 
 </div>
 </div>
@@ -320,11 +326,11 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success, false on bad arguments, wrong prefix, or hash failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="CW__Tron_8cpp_source.html#l00297">297</a> of file <a class="el" href="CW__Tron_8cpp_source.html">CW_Tron.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__Tron_8cpp_source.html#l00300">300</a> of file <a class="el" href="CW__Tron_8cpp_source.html">CW_Tron.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="CW__Tron_8cpp_source.html#l00194">base58_encode_payload()</a>, <a class="el" href="CW__Tron_8h_source.html#l00045">CW_TRON_ADDRESS_BYTES</a>, <a class="el" href="CW__Tron_8h_source.html#l00048">CW_TRON_ADDRESS_PREFIX</a>, <a class="el" href="CW__Tron_8h_source.html#l00054">CW_TRON_ADDRESS_STR_SIZE</a>, <a class="el" href="CW__Tron_8cpp_source.html#l00266">tron_checksum()</a>, and <a class="el" href="CW__Tron_8cpp_source.html#l00045">TRON_PAYLOAD_BYTES</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CW__Tron_8cpp_source.html#l00316">addressFromPublicKey()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CW__Tron_8cpp_source.html#l00319">addressFromPublicKey()</a>.</p>
 
 </div>
 </div>

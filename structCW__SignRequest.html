@@ -226,11 +226,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>BIP32 path bytes for DERIVE modes; <code>NULL</code> for CURR / PINLESS modes. </p>
+<p>BIP32 path bytes for DERIVE modes; must be <code>NULL</code> (length 0) for CURR / PINLESS modes. </p>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00079">79</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00059">cwMaxEd25519Message()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="test__host_8cpp_source.html#l00603">check_sign_requests()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00117">cwMaxEd25519Message()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -249,7 +249,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00080">80</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00059">cwMaxEd25519Message()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="test__host_8cpp_source.html#l00603">check_sign_requests()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00117">cwMaxEd25519Message()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -268,7 +268,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00077">77</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00296">signWith()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="test__host_8cpp_source.html#l00603">check_sign_requests()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="test__host_8cpp_source.html#l00643">signK1()</a>, <a class="el" href="test__host_8cpp_source.html#l00462">signWith()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -283,11 +283,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Length of <code>hash</code>. ECDSA: ≤ <a class="el" href="CW__Defs_8h.html#a7aba7398ecb3ba743b9b54a7a4285155">CW_HASH_SIZE</a>. Ed25519: whatever the page leaves after the length prefix, the path actually sent and the PIN — 197 B with the current key, 181 B with a 4-level path; <a class="el" href="CW__Defs_8h.html#a4cf6f9379c78977e95b8177a5519a1e7">CW_MAX_ED25519_MESSAGE_LENGTH</a> (177) is the worst case. </p>
+<p>Length of <code>hash</code>. ECDSA / Schnorr: exactly <a class="el" href="CW__Defs_8h.html#a7aba7398ecb3ba743b9b54a7a4285155">CW_HASH_SIZE</a>. Ed25519: whatever the page leaves after the length prefix, the path actually sent and the PIN — 197 B with the current key, 181 B with a 4-level path; <a class="el" href="CW__Defs_8h.html#a4cf6f9379c78977e95b8177a5519a1e7">CW_MAX_ED25519_MESSAGE_LENGTH</a> (177) is the worst case. </p>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00078">78</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00296">signWith()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="test__host_8cpp_source.html#l00603">check_sign_requests()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="test__host_8cpp_source.html#l00643">signK1()</a>, <a class="el" href="test__host_8cpp_source.html#l00462">signWith()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -306,7 +306,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00073">73</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00059">cwMaxEd25519Message()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">CryptnoxWallet::sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">CryptnoxWallet::sign()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00117">cwMaxEd25519Message()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">CryptnoxWallet::sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">CryptnoxWallet::sign()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -321,11 +321,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>PIN bytes (4–9 ASCII digits). Zero-padded; cleared in the destructor. </p>
+<p>PIN bytes (4–9 ASCII digits) up to the first 0x00; only those are sent. All zero = no PIN in the payload (PIN already verified with <a class="el" href="classCryptnoxWallet.html#acfae75a7be8662c18d2e6af829ef77a0">CryptnoxWallet::verifyPin</a>). Wiped by <a class="el" href="classCryptnoxWallet.html#a539f73749cce012f4a973840c76d1275">CryptnoxWallet::sign</a> and the destructor. </p>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00075">75</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="test__pr28_8cpp_source.html#l00296">signWith()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00099">~CW_SignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="test__host_8cpp_source.html#l00603">check_sign_requests()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00028">cwPinLength()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">CryptnoxWallet::sign()</a>, <a class="el" href="test__host_8cpp_source.html#l00643">signK1()</a>, <a class="el" href="test__host_8cpp_source.html#l00462">signWith()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00099">~CW_SignRequest()</a>.</p>
 
 </div>
 </div>
@@ -344,7 +344,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00076">76</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00626">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00059">cwMaxEd25519Message()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00687">CryptnoxWallet::buildSignPayload()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00117">cwMaxEd25519Message()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -363,7 +363,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00072">72</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">CryptnoxWallet::sendSignApdu()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">CryptnoxWallet::sendSignApdu()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -382,7 +382,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00074">74</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">CryptnoxWallet::sendSignApdu()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">CryptnoxWallet::sign()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8h_source.html#l00089">CW_SignRequest()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">CryptnoxWallet::sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">CryptnoxWallet::sign()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>

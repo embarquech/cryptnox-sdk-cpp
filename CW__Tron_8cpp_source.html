@@ -348,169 +348,201 @@ $(function(){initNavTree('CW__Tron_8cpp_source.html','',''); });
 </div>
 <div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
 <div class="foldopen" id="foldopen00281" data-start="{" data-end="}">
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="classCW__Tron.html#a9a70cde3a3b000c99e836b89efa353b2">  281</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__Tron.html#a9a70cde3a3b000c99e836b89efa353b2">CW_Tron::addressBytesFromPublicKey</a>(<span class="keyword">const</span> uint8_t* publicKey64, uint8_t* out) {</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <span class="keywordtype">bool</span> ret = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keywordflow">if</span> ((publicKey64 != NULL) &amp;&amp; (out != NULL)) {</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        uint8_t digest[<a class="code hl_define" href="CW__Tron_8cpp.html#aa39c9d90adaf73b94dc61e82751fba7b">KECCAK_DIGEST_BYTES</a>] = { 0U };</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classCW__Tron.html#a3a62e038f512742391e71de3d73d9897">CW_Tron::keccak256</a>(publicKey64, <a class="code hl_define" href="CW__Tron_8cpp.html#ad5efc07c6661656b396c6c3e859e0e74">PUBLIC_KEY_BYTES</a>, digest)) {</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>            out[0] = <a class="code hl_define" href="CW__Tron_8h.html#a7284d540d6306c5cdbc88630f510e690">CW_TRON_ADDRESS_PREFIX</a>;</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>            memcpy(&amp;out[1], &amp;digest[<a class="code hl_define" href="CW__Tron_8cpp.html#aa39c9d90adaf73b94dc61e82751fba7b">KECCAK_DIGEST_BYTES</a> - <a class="code hl_define" href="CW__Tron_8cpp.html#af5fbbd959fa4e080fec64c1dc26973a8">ETH_ADDRESS_BYTES</a>],</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>                   <a class="code hl_define" href="CW__Tron_8cpp.html#af5fbbd959fa4e080fec64c1dc26973a8">ETH_ADDRESS_BYTES</a>);</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            ret = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        }</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    }</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> </div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>}</div>
-</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="classCW__Tron.html#ab4659db24ce2c058fde50293a7a84ab8">  281</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__Tron.html#ab4659db24ce2c058fde50293a7a84ab8">CW_Tron::addressBytesFromPublicKey</a>(<span class="keyword">const</span> uint8_t* publicKey64, <span class="keywordtype">size_t</span> publicKeyLen,</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>                                        uint8_t* out) {</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keywordtype">bool</span> ret = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <span class="comment">/* Exactly X || Y: a 65-byte SEC1 key (0x04 prefix) would hash the wrong</span></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span><span class="comment">     * bytes into a valid-looking address nobody controls. */</span></div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keywordflow">if</span> ((publicKey64 != NULL) &amp;&amp; (out != NULL) &amp;&amp; (publicKeyLen == <a class="code hl_define" href="CW__Tron_8cpp.html#ad5efc07c6661656b396c6c3e859e0e74">PUBLIC_KEY_BYTES</a>)) {</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        uint8_t digest[<a class="code hl_define" href="CW__Tron_8cpp.html#aa39c9d90adaf73b94dc61e82751fba7b">KECCAK_DIGEST_BYTES</a>] = { 0U };</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classCW__Tron.html#a3a62e038f512742391e71de3d73d9897">CW_Tron::keccak256</a>(publicKey64, <a class="code hl_define" href="CW__Tron_8cpp.html#ad5efc07c6661656b396c6c3e859e0e74">PUBLIC_KEY_BYTES</a>, digest)) {</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            out[0] = <a class="code hl_define" href="CW__Tron_8h.html#a7284d540d6306c5cdbc88630f510e690">CW_TRON_ADDRESS_PREFIX</a>;</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>            memcpy(&amp;out[1], &amp;digest[<a class="code hl_define" href="CW__Tron_8cpp.html#aa39c9d90adaf73b94dc61e82751fba7b">KECCAK_DIGEST_BYTES</a> - <a class="code hl_define" href="CW__Tron_8cpp.html#af5fbbd959fa4e080fec64c1dc26973a8">ETH_ADDRESS_BYTES</a>],</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>                   <a class="code hl_define" href="CW__Tron_8cpp.html#af5fbbd959fa4e080fec64c1dc26973a8">ETH_ADDRESS_BYTES</a>);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>            ret = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        }</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    }</div>
 <div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span> </div>
-<div class="foldopen" id="foldopen00297" data-start="{" data-end="}">
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno"><a class="line" href="classCW__Tron.html#ab7df0ef41ab92e059ac170d24b45f213">  297</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__Tron.html#ab7df0ef41ab92e059ac170d24b45f213">CW_Tron::encodeAddress</a>(<span class="keyword">const</span> uint8_t* addressBytes, <a class="code hl_class" href="classCW__CryptoProvider.html">CW_CryptoProvider</a>&amp; crypto,</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>                            <span class="keywordtype">char</span>* out, <span class="keywordtype">size_t</span> outSize) {</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordtype">bool</span> ret = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span> </div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordflow">if</span> ((addressBytes != NULL) &amp;&amp; (out != NULL) &amp;&amp;</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        (outSize &gt;= <a class="code hl_define" href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a>) &amp;&amp;</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        (addressBytes[0] == <a class="code hl_define" href="CW__Tron_8h.html#a7284d540d6306c5cdbc88630f510e690">CW_TRON_ADDRESS_PREFIX</a>)) {</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span> </div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        uint8_t payload[<a class="code hl_define" href="CW__Tron_8cpp.html#a3a5c3e15a0d32a6e15a4adc009925866">TRON_PAYLOAD_BYTES</a>] = { 0U };</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        memcpy(payload, addressBytes, <a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>);</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>}</div>
+</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
+<div class="foldopen" id="foldopen00300" data-start="{" data-end="}">
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno"><a class="line" href="classCW__Tron.html#ab7df0ef41ab92e059ac170d24b45f213">  300</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__Tron.html#ab7df0ef41ab92e059ac170d24b45f213">CW_Tron::encodeAddress</a>(<span class="keyword">const</span> uint8_t* addressBytes, <a class="code hl_class" href="classCW__CryptoProvider.html">CW_CryptoProvider</a>&amp; crypto,</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>                            <span class="keywordtype">char</span>* out, <span class="keywordtype">size_t</span> outSize) {</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keywordtype">bool</span> ret = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span> </div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="keywordflow">if</span> ((addressBytes != NULL) &amp;&amp; (out != NULL) &amp;&amp;</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        (outSize &gt;= <a class="code hl_define" href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a>) &amp;&amp;</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        (addressBytes[0] == <a class="code hl_define" href="CW__Tron_8h.html#a7284d540d6306c5cdbc88630f510e690">CW_TRON_ADDRESS_PREFIX</a>)) {</div>
 <div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="CW__Tron_8cpp.html#a9a29a3ec24f48d8a49ee262f7fcc0c20">tron_checksum</a>(addressBytes, crypto, &amp;payload[<a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>])) {</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>            ret = <a class="code hl_function" href="CW__Tron_8cpp.html#a270785c98bb8f9df23afd7fa3e6a25a1">base58_encode_payload</a>(payload, out);</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        }</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    }</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span> </div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>}</div>
-</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>        uint8_t payload[<a class="code hl_define" href="CW__Tron_8cpp.html#a3a5c3e15a0d32a6e15a4adc009925866">TRON_PAYLOAD_BYTES</a>] = { 0U };</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>        memcpy(payload, addressBytes, <a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>);</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span> </div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="CW__Tron_8cpp.html#a9a29a3ec24f48d8a49ee262f7fcc0c20">tron_checksum</a>(addressBytes, crypto, &amp;payload[<a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>])) {</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            ret = <a class="code hl_function" href="CW__Tron_8cpp.html#a270785c98bb8f9df23afd7fa3e6a25a1">base58_encode_payload</a>(payload, out);</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>        }</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    }</div>
 <div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
-<div class="foldopen" id="foldopen00316" data-start="{" data-end="}">
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno"><a class="line" href="classCW__Tron.html#a186051765fe17b0b1526bb5f2d7d7477">  316</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__Tron.html#a186051765fe17b0b1526bb5f2d7d7477">CW_Tron::addressFromPublicKey</a>(<span class="keyword">const</span> uint8_t* publicKey64,</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>                                   <a class="code hl_class" href="classCW__CryptoProvider.html">CW_CryptoProvider</a>&amp; crypto,</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>                                   <span class="keywordtype">char</span>* out, <span class="keywordtype">size_t</span> outSize) {</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    uint8_t addressBytes[<a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>] = { 0U };</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span> </div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classCW__Tron.html#a9a70cde3a3b000c99e836b89efa353b2">CW_Tron::addressBytesFromPublicKey</a>(publicKey64, addressBytes) &amp;&amp;</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>           <a class="code hl_function" href="classCW__Tron.html#ab7df0ef41ab92e059ac170d24b45f213">CW_Tron::encodeAddress</a>(addressBytes, crypto, out, outSize);</div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>}</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>}</div>
 </div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
-<div class="foldopen" id="foldopen00325" data-start="{" data-end="}">
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno"><a class="line" href="classCW__Tron.html#a22962531930f783f3f3842b62abbcb14">  325</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__Tron.html#a22962531930f783f3f3842b62abbcb14">CW_Tron::decodeAddress</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* address, <a class="code hl_class" href="classCW__CryptoProvider.html">CW_CryptoProvider</a>&amp; crypto,</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>                            uint8_t* out) {</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <span class="keywordtype">bool</span> ret = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keywordflow">if</span> ((address != NULL) &amp;&amp; (out != NULL) &amp;&amp;</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        (strlen(address) == <a class="code hl_define" href="CW__Tron_8h.html#a3c7773056b956fc334b3b1eb6863c493">CW_TRON_ADDRESS_STR_LEN</a>)) {</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
+<div class="foldopen" id="foldopen00319" data-start="{" data-end="}">
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno"><a class="line" href="classCW__Tron.html#a186051765fe17b0b1526bb5f2d7d7477">  319</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__Tron.html#a186051765fe17b0b1526bb5f2d7d7477">CW_Tron::addressFromPublicKey</a>(<span class="keyword">const</span> uint8_t* publicKey64,</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>                                   <a class="code hl_class" href="classCW__CryptoProvider.html">CW_CryptoProvider</a>&amp; crypto,</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>                                   <span class="keywordtype">char</span>* out, <span class="keywordtype">size_t</span> outSize) {</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    uint8_t addressBytes[<a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>] = { 0U };</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span> </div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classCW__Tron.html#ab4659db24ce2c058fde50293a7a84ab8">CW_Tron::addressBytesFromPublicKey</a>(publicKey64, <a class="code hl_define" href="CW__Tron_8cpp.html#ad5efc07c6661656b396c6c3e859e0e74">PUBLIC_KEY_BYTES</a>, addressBytes) &amp;&amp;</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>           <a class="code hl_function" href="classCW__Tron.html#ab7df0ef41ab92e059ac170d24b45f213">CW_Tron::encodeAddress</a>(addressBytes, crypto, out, outSize);</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>}</div>
+</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span> </div>
+<div class="foldopen" id="foldopen00328" data-start="{" data-end="}">
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno"><a class="line" href="classCW__Tron.html#a22962531930f783f3f3842b62abbcb14">  328</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__Tron.html#a22962531930f783f3f3842b62abbcb14">CW_Tron::decodeAddress</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* address, <a class="code hl_class" href="classCW__CryptoProvider.html">CW_CryptoProvider</a>&amp; crypto,</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>                            uint8_t* out) {</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keywordtype">bool</span> ret = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span> </div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        uint8_t payload[<a class="code hl_define" href="CW__Tron_8cpp.html#a3a5c3e15a0d32a6e15a4adc009925866">TRON_PAYLOAD_BYTES</a>] = { 0U };</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        uint8_t checksum[<a class="code hl_define" href="CW__Tron_8cpp.html#a7199f8bc496198dabf8b0a678471062e">TRON_CHECKSUM_BYTES</a>] = { 0U };</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <span class="keywordflow">if</span> ((address != NULL) &amp;&amp; (out != NULL) &amp;&amp;</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        (strnlen(address, <a class="code hl_define" href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a>) == <a class="code hl_define" href="CW__Tron_8h.html#a3c7773056b956fc334b3b1eb6863c493">CW_TRON_ADDRESS_STR_LEN</a>)) {</div>
 <div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span> </div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="CW__Tron_8cpp.html#acd0aebde05dd9a403f72ca1e21c6eda6">base58_decode_payload</a>(address, payload) &amp;&amp;</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>            (payload[0] == <a class="code hl_define" href="CW__Tron_8h.html#a7284d540d6306c5cdbc88630f510e690">CW_TRON_ADDRESS_PREFIX</a>) &amp;&amp;</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>            <a class="code hl_function" href="CW__Tron_8cpp.html#a9a29a3ec24f48d8a49ee262f7fcc0c20">tron_checksum</a>(payload, crypto, checksum) &amp;&amp;</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>            <a class="code hl_function" href="classCW__Utils.html#a588c6e8f57ce80d05bd8da87241afd26">CW_Utils::secure_compare</a>(checksum, &amp;payload[<a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>],</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>                                     <a class="code hl_define" href="CW__Tron_8cpp.html#a7199f8bc496198dabf8b0a678471062e">TRON_CHECKSUM_BYTES</a>)) {</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>            memcpy(out, payload, <a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>);</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>            ret = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        }</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    }</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>}</div>
-</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        uint8_t payload[<a class="code hl_define" href="CW__Tron_8cpp.html#a3a5c3e15a0d32a6e15a4adc009925866">TRON_PAYLOAD_BYTES</a>] = { 0U };</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>        uint8_t checksum[<a class="code hl_define" href="CW__Tron_8cpp.html#a7199f8bc496198dabf8b0a678471062e">TRON_CHECKSUM_BYTES</a>] = { 0U };</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="CW__Tron_8cpp.html#acd0aebde05dd9a403f72ca1e21c6eda6">base58_decode_payload</a>(address, payload) &amp;&amp;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>            (payload[0] == <a class="code hl_define" href="CW__Tron_8h.html#a7284d540d6306c5cdbc88630f510e690">CW_TRON_ADDRESS_PREFIX</a>) &amp;&amp;</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>            <a class="code hl_function" href="CW__Tron_8cpp.html#a9a29a3ec24f48d8a49ee262f7fcc0c20">tron_checksum</a>(payload, crypto, checksum) &amp;&amp;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>            <a class="code hl_function" href="classCW__Utils.html#a588c6e8f57ce80d05bd8da87241afd26">CW_Utils::secure_compare</a>(checksum, &amp;payload[<a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>],</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>                                     <a class="code hl_define" href="CW__Tron_8cpp.html#a7199f8bc496198dabf8b0a678471062e">TRON_CHECKSUM_BYTES</a>)) {</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>            memcpy(out, payload, <a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>);</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            ret = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        }</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    }</div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span><span class="comment">/******************************************************************</span></div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span><span class="comment"> * 5. Self-check</span></div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span><span class="comment"> ******************************************************************/</span></div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span> </div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span><span class="preprocessor">#ifdef CW_TRON_SELFTEST</span></div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span> </div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span><span class="preprocessor">#include &lt;assert.h&gt;</span></div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>}</div>
+</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span><span class="comment">/******************************************************************</span></div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span><span class="comment"> * 5. Self-check</span></div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span><span class="comment"> ******************************************************************/</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="preprocessor">#ifdef CW_TRON_SELFTEST</span></div>
 <div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span><span class="comment">/* Vectors derived from secp256k1 private keys 1 and</span></div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span><span class="comment"> * 0x1234...cdef; cross-checked against pycryptodome Keccak + base58. */</span></div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span><span class="keyword">static</span> <span class="keywordtype">void</span> check_keccak_empty(<span class="keywordtype">void</span>) {</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="comment">/* The canonical Keccak-256 (not SHA3-256) digest of the empty string. */</span></div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t expected[32] = {</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        0xC5U, 0xD2U, 0x46U, 0x01U, 0x86U, 0xF7U, 0x23U, 0x3CU,</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        0x92U, 0x7EU, 0x7DU, 0xB2U, 0xDCU, 0xC7U, 0x03U, 0xC0U,</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        0xE5U, 0x00U, 0xB6U, 0x53U, 0xCAU, 0x82U, 0x27U, 0x3BU,</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        0x7BU, 0xFAU, 0xD8U, 0x04U, 0x5DU, 0x85U, 0xA4U, 0x70U</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    };</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    uint8_t digest[32];</div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    assert(<a class="code hl_function" href="classCW__Tron.html#a3a62e038f512742391e71de3d73d9897">CW_Tron::keccak256</a>(NULL, 0U, digest));</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    assert(memcmp(digest, expected, <span class="keyword">sizeof</span>(expected)) == 0);</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>}</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> </div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span><span class="keyword">static</span> <span class="keywordtype">void</span> check_address_bytes(<span class="keywordtype">void</span>) {</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    <span class="comment">/* Public key for private key 1 (the secp256k1 generator point). */</span></div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t pub[64] = {</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        0x79U,0xBEU,0x66U,0x7EU,0xF9U,0xDCU,0xBBU,0xACU,</div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        0x55U,0xA0U,0x62U,0x95U,0xCEU,0x87U,0x0BU,0x07U,</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        0x02U,0x9BU,0xFCU,0xDBU,0x2DU,0xCEU,0x28U,0xD9U,</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        0x59U,0xF2U,0x81U,0x5BU,0x16U,0xF8U,0x17U,0x98U,</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        0x48U,0x3AU,0xDAU,0x77U,0x26U,0xA3U,0xC4U,0x65U,</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        0x5DU,0xA4U,0xFBU,0xFCU,0x0EU,0x11U,0x08U,0xA8U,</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        0xFDU,0x17U,0xB4U,0x48U,0xA6U,0x85U,0x54U,0x19U,</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        0x9CU,0x47U,0xD0U,0x8FU,0xFBU,0x10U,0xD4U,0xB8U</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    };</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    <span class="comment">/* 0x41 || keccak256(pub)[12..32] */</span></div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t expected[21] = {</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        0x41U,0x7EU,0x5FU,0x45U,0x52U,0x09U,0x1AU,0x69U,0x12U,0x5DU,0x5DU,</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        0xFCU,0xB7U,0xB8U,0xC2U,0x65U,0x90U,0x29U,0x39U,0x5BU,0xDFU</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    };</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    uint8_t addr[21];</div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    assert(<a class="code hl_function" href="classCW__Tron.html#a9a70cde3a3b000c99e836b89efa353b2">CW_Tron::addressBytesFromPublicKey</a>(pub, addr));</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    assert(memcmp(addr, expected, <span class="keyword">sizeof</span>(expected)) == 0);</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>}</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span> </div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span><span class="keyword">static</span> <span class="keywordtype">void</span> check_base58(<span class="keywordtype">void</span>) {</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    <span class="comment">/* addr21 above || sha256(sha256(addr21))[0..4] == 0xB164FB1F */</span></div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t payload[25] = {</div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>        0x41U,0x7EU,0x5FU,0x45U,0x52U,0x09U,0x1AU,0x69U,0x12U,0x5DU,0x5DU,</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        0xFCU,0xB7U,0xB8U,0xC2U,0x65U,0x90U,0x29U,0x39U,0x5BU,0xDFU,</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        0xB1U,0x64U,0xFBU,0x1FU</div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    };</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> expected[] = <span class="stringliteral">&quot;TMVQGm1qAQYVdetCeGRRkTWYYrLXuHK2HC&quot;</span>;</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span> </div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    <span class="keywordtype">char</span> text[<a class="code hl_define" href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a>];</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    assert(<a class="code hl_function" href="CW__Tron_8cpp.html#a270785c98bb8f9df23afd7fa3e6a25a1">base58_encode_payload</a>(payload, text));</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    assert(strcmp(text, expected) == 0);</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span><span class="preprocessor">#include &lt;assert.h&gt;</span></div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span> </div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span><span class="comment">/* Vectors derived from secp256k1 private keys 1 and</span></div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span><span class="comment"> * 0x1234...cdef; cross-checked against pycryptodome Keccak + base58. */</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span><span class="keyword">static</span> <span class="keywordtype">void</span> check_keccak_empty(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    <span class="comment">/* The canonical Keccak-256 (not SHA3-256) digest of the empty string. */</span></div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t expected[32] = {</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        0xC5U, 0xD2U, 0x46U, 0x01U, 0x86U, 0xF7U, 0x23U, 0x3CU,</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        0x92U, 0x7EU, 0x7DU, 0xB2U, 0xDCU, 0xC7U, 0x03U, 0xC0U,</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        0xE5U, 0x00U, 0xB6U, 0x53U, 0xCAU, 0x82U, 0x27U, 0x3BU,</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        0x7BU, 0xFAU, 0xD8U, 0x04U, 0x5DU, 0x85U, 0xA4U, 0x70U</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    };</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    uint8_t digest[32];</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    assert(<a class="code hl_function" href="classCW__Tron.html#a3a62e038f512742391e71de3d73d9897">CW_Tron::keccak256</a>(NULL, 0U, digest));</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    assert(memcmp(digest, expected, <span class="keyword">sizeof</span>(expected)) == 0);</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>}</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span> </div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span><span class="keyword">static</span> <span class="keywordtype">void</span> check_address_bytes(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>    <span class="comment">/* Public key for private key 1 (the secp256k1 generator point). */</span></div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t pub[64] = {</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        0x79U,0xBEU,0x66U,0x7EU,0xF9U,0xDCU,0xBBU,0xACU,</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        0x55U,0xA0U,0x62U,0x95U,0xCEU,0x87U,0x0BU,0x07U,</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        0x02U,0x9BU,0xFCU,0xDBU,0x2DU,0xCEU,0x28U,0xD9U,</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        0x59U,0xF2U,0x81U,0x5BU,0x16U,0xF8U,0x17U,0x98U,</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        0x48U,0x3AU,0xDAU,0x77U,0x26U,0xA3U,0xC4U,0x65U,</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        0x5DU,0xA4U,0xFBU,0xFCU,0x0EU,0x11U,0x08U,0xA8U,</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        0xFDU,0x17U,0xB4U,0x48U,0xA6U,0x85U,0x54U,0x19U,</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        0x9CU,0x47U,0xD0U,0x8FU,0xFBU,0x10U,0xD4U,0xB8U</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    };</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    <span class="comment">/* 0x41 || keccak256(pub)[12..32] */</span></div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t expected[21] = {</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>        0x41U,0x7EU,0x5FU,0x45U,0x52U,0x09U,0x1AU,0x69U,0x12U,0x5DU,0x5DU,</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>        0xFCU,0xB7U,0xB8U,0xC2U,0x65U,0x90U,0x29U,0x39U,0x5BU,0xDFU</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    };</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    uint8_t addr[21];</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    assert(<a class="code hl_function" href="classCW__Tron.html#ab4659db24ce2c058fde50293a7a84ab8">CW_Tron::addressBytesFromPublicKey</a>(pub, <span class="keyword">sizeof</span>(pub), addr));</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    assert(!<a class="code hl_function" href="classCW__Tron.html#ab4659db24ce2c058fde50293a7a84ab8">CW_Tron::addressBytesFromPublicKey</a>(pub, 65U, addr));  <span class="comment">/* SEC1 length refused */</span></div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    assert(memcmp(addr, expected, <span class="keyword">sizeof</span>(expected)) == 0);</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>}</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span><span class="keyword">static</span> <span class="keywordtype">void</span> check_base58(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>    <span class="comment">/* addr21 above || sha256(sha256(addr21))[0..4] == 0xB164FB1F */</span></div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t payload[25] = {</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>        0x41U,0x7EU,0x5FU,0x45U,0x52U,0x09U,0x1AU,0x69U,0x12U,0x5DU,0x5DU,</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        0xFCU,0xB7U,0xB8U,0xC2U,0x65U,0x90U,0x29U,0x39U,0x5BU,0xDFU,</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>        0xB1U,0x64U,0xFBU,0x1FU</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    };</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> expected[] = <span class="stringliteral">&quot;TMVQGm1qAQYVdetCeGRRkTWYYrLXuHK2HC&quot;</span>;</div>
 <div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span> </div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    uint8_t roundTrip[25];</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    assert(<a class="code hl_function" href="CW__Tron_8cpp.html#acd0aebde05dd9a403f72ca1e21c6eda6">base58_decode_payload</a>(expected, roundTrip));</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    assert(memcmp(roundTrip, payload, <span class="keyword">sizeof</span>(payload)) == 0);</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    <span class="keywordtype">char</span> text[<a class="code hl_define" href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a>];</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    assert(<a class="code hl_function" href="CW__Tron_8cpp.html#a270785c98bb8f9df23afd7fa3e6a25a1">base58_encode_payload</a>(payload, text));</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    assert(strcmp(text, expected) == 0);</div>
 <div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span> </div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    <span class="comment">/* A second, independent vector (private key 0x1234...cdef). */</span></div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t payload2[25] = {</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>        0x41U,0x1BU,0xE3U,0x1AU,0x94U,0x36U,0x1AU,0x39U,0x1BU,0xBAU,0xFBU,</div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>        0x2AU,0x4CU,0xCDU,0x70U,0x4FU,0x57U,0xDCU,0x04U,0xD4U,0xBBU,</div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>        0x11U,0xAFU,0x6DU,0xEEU</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>    };</div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    assert(<a class="code hl_function" href="CW__Tron_8cpp.html#a270785c98bb8f9df23afd7fa3e6a25a1">base58_encode_payload</a>(payload2, text));</div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    assert(strcmp(text, <span class="stringliteral">&quot;TCWfJguCLonUkvmsptQKHUyUJ713pU7XQ1&quot;</span>) == 0);</div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span> </div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <span class="comment">/* Characters outside the Base58 alphabet must be rejected. */</span></div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>    <span class="keywordtype">char</span> bad[<a class="code hl_define" href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a>];</div>
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>    memcpy(bad, expected, <span class="keyword">sizeof</span>(bad));</div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    bad[5] = <span class="charliteral">&#39;0&#39;</span>;   <span class="comment">/* &#39;0&#39; is not in the Base58 alphabet */</span></div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    uint8_t ignored[25];</div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    assert(!<a class="code hl_function" href="CW__Tron_8cpp.html#acd0aebde05dd9a403f72ca1e21c6eda6">base58_decode_payload</a>(bad, ignored));</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>}</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span> </div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span><span class="keywordtype">int</span> <a class="code hl_function" href="test__pr28_8cpp.html#a840291bc02cba5474a4cb46a9b9566fe">main</a>(<span class="keywordtype">void</span>) {</div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    check_keccak_empty();</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    check_address_bytes();</div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    check_base58();</div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    printf(<span class="stringliteral">&quot;CW_Tron self-check OK\n&quot;</span>);</div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>}</div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span> </div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span><span class="preprocessor">#endif </span><span class="comment">/* CW_TRON_SELFTEST */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    uint8_t roundTrip[25];</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    assert(<a class="code hl_function" href="CW__Tron_8cpp.html#acd0aebde05dd9a403f72ca1e21c6eda6">base58_decode_payload</a>(expected, roundTrip));</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    assert(memcmp(roundTrip, payload, <span class="keyword">sizeof</span>(payload)) == 0);</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span> </div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    <span class="comment">/* A second, independent vector (private key 0x1234...cdef). */</span></div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t payload2[25] = {</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>        0x41U,0x1BU,0xE3U,0x1AU,0x94U,0x36U,0x1AU,0x39U,0x1BU,0xBAU,0xFBU,</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>        0x2AU,0x4CU,0xCDU,0x70U,0x4FU,0x57U,0xDCU,0x04U,0xD4U,0xBBU,</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>        0x11U,0xAFU,0x6DU,0xEEU</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    };</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>    assert(<a class="code hl_function" href="CW__Tron_8cpp.html#a270785c98bb8f9df23afd7fa3e6a25a1">base58_encode_payload</a>(payload2, text));</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>    assert(strcmp(text, <span class="stringliteral">&quot;TCWfJguCLonUkvmsptQKHUyUJ713pU7XQ1&quot;</span>) == 0);</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span> </div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    <span class="comment">/* Characters outside the Base58 alphabet must be rejected. */</span></div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    <span class="keywordtype">char</span> bad[<a class="code hl_define" href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a>];</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    memcpy(bad, expected, <span class="keyword">sizeof</span>(bad));</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    bad[5] = <span class="charliteral">&#39;0&#39;</span>;   <span class="comment">/* &#39;0&#39; is not in the Base58 alphabet */</span></div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    uint8_t ignored[25];</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    assert(!<a class="code hl_function" href="CW__Tron_8cpp.html#acd0aebde05dd9a403f72ca1e21c6eda6">base58_decode_payload</a>(bad, ignored));</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>}</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span> </div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span><span class="comment">/* decodeAddress() must reject the length before touching the provider. */</span></div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span><span class="keyword">class </span>NullCrypto : <span class="keyword">public</span> <a class="code hl_class" href="classCW__CryptoProvider.html">CW_CryptoProvider</a> {</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__CryptoProvider.html#ab4a15aeabc457d53b07dcd9a9966bd02">sha256</a>(<span class="keyword">const</span> uint8_t*, <span class="keywordtype">size_t</span>, uint8_t*)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__CryptoProvider.html#a651c5581b03ab0227f591ade247ea753">sha512</a>(<span class="keyword">const</span> uint8_t*, <span class="keywordtype">size_t</span>, uint8_t*)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    uint16_t <a class="code hl_function" href="classCW__CryptoProvider.html#ac2860bd7987aac5010bf1b38373e536a">aesCbcEncrypt</a>(<span class="keyword">const</span> uint8_t*, uint16_t, uint8_t*, <span class="keyword">const</span> uint8_t*, uint8_t,</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>                           uint8_t*, <span class="keywordtype">bool</span>)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> 0U; }</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    uint16_t <a class="code hl_function" href="classCW__CryptoProvider.html#a99a02c96ff6c90be6f225e7a4d25042b">aesCbcDecrypt</a>(uint8_t*, uint16_t, uint8_t*, <span class="keyword">const</span> uint8_t*, uint8_t,</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>                           uint8_t*, <span class="keywordtype">bool</span>)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> 0U; }</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__CryptoProvider.html#aae68c4a93ee9045c5250b58744326cfd">ecdh</a>(<span class="keyword">const</span> uint8_t*, <span class="keyword">const</span> uint8_t*, uint8_t*, <a class="code hl_enumeration" href="group__util.html#ga158c7b96043aa1683f003e9c17d9cf0d">CW_Curve</a>)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__CryptoProvider.html#adb0cb9fc0ee8264d09832d8992bae48c">makeKey</a>(uint8_t*, uint8_t*, <a class="code hl_enumeration" href="group__util.html#ga158c7b96043aa1683f003e9c17d9cf0d">CW_Curve</a>)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__CryptoProvider.html#a7977a12d897f47a8d3652c063ae6f056">random</a>(uint8_t*, <span class="keywordtype">unsigned</span>)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classCW__CryptoProvider.html#a756db119bc97e5e36e7b24d260e4fab4">ecdsaVerify</a>(<span class="keyword">const</span> uint8_t*, <span class="keyword">const</span> uint8_t*, <span class="keywordtype">size_t</span>, <span class="keyword">const</span> uint8_t*, <a class="code hl_enumeration" href="group__util.html#ga158c7b96043aa1683f003e9c17d9cf0d">CW_Curve</a>)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>    }</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>};</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span> </div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span><span class="keyword">static</span> <span class="keywordtype">void</span> check_decode_unterminated(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    <span class="comment">/* L17: exactly CW_TRON_ADDRESS_STR_SIZE bytes, no &#39;\0&#39;. strnlen must stop</span></div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span><span class="comment">     * at the bound (ASan catches an over-read) and the length is refused. */</span></div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>    <span class="keywordtype">char</span> unterminated[<a class="code hl_define" href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a>];</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>    memset(unterminated, <span class="charliteral">&#39;T&#39;</span>, <span class="keyword">sizeof</span>(unterminated));</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>    NullCrypto crypto;</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>    uint8_t out[<a class="code hl_define" href="CW__Tron_8h.html#aaf8248691ddf10cf25349e34cf6e057c">CW_TRON_ADDRESS_BYTES</a>];</div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>    assert(!<a class="code hl_function" href="classCW__Tron.html#a22962531930f783f3f3842b62abbcb14">CW_Tron::decodeAddress</a>(unterminated, crypto, out));</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>}</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span> </div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span><span class="keywordtype">int</span> <a class="code hl_function" href="test__host_8cpp.html#a840291bc02cba5474a4cb46a9b9566fe">main</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>    check_keccak_empty();</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>    check_address_bytes();</div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>    check_base58();</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>    check_decode_unterminated();</div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>    printf(<span class="stringliteral">&quot;CW_Tron self-check OK\n&quot;</span>);</div>
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>}</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span> </div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span><span class="preprocessor">#endif </span><span class="comment">/* CW_TRON_SELFTEST */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="aCW__Tron_8cpp_html_a01432d3b0d88204eca9000a48af35f7c"><div class="ttname"><a href="CW__Tron_8cpp.html#a01432d3b0d88204eca9000a48af35f7c">BASE58_ALPHABET</a></div><div class="ttdeci">static const char BASE58_ALPHABET[]</div><div class="ttdef"><b>Definition</b> <a href="#l00040">CW_Tron.cpp:40</a></div></div>
 <div class="ttc" id="aCW__Tron_8cpp_html_a05b9924bbe7ea2d8e81b15c098227f11"><div class="ttname"><a href="CW__Tron_8cpp.html#a05b9924bbe7ea2d8e81b15c098227f11">keccak_absorb</a></div><div class="ttdeci">static void keccak_absorb(uint64_t *a, const uint8_t *data, size_t len)</div><div class="ttdoc">Absorb len bytes of data into the sponge lane-wise.</div><div class="ttdef"><b>Definition</b> <a href="#l00135">CW_Tron.cpp:135</a></div></div>
 <div class="ttc" id="aCW__Tron_8cpp_html_a0c1a923ec261ed24829b01cf6e13f32f"><div class="ttname"><a href="CW__Tron_8cpp.html#a0c1a923ec261ed24829b01cf6e13f32f">KECCAK_RATE_BYTES</a></div><div class="ttdeci">#define KECCAK_RATE_BYTES</div><div class="ttdef"><b>Definition</b> <a href="#l00047">CW_Tron.cpp:47</a></div></div>
@@ -536,15 +568,23 @@ $(function(){initNavTree('CW__Tron_8cpp_source.html','',''); });
 <div class="ttc" id="aCW__Tron_8h_html_ad1bd098da4374e0f77bed05d8782ce57"><div class="ttname"><a href="CW__Tron_8h.html#ad1bd098da4374e0f77bed05d8782ce57">CW_TRON_ADDRESS_STR_SIZE</a></div><div class="ttdeci">#define CW_TRON_ADDRESS_STR_SIZE</div><div class="ttdoc">Minimum buffer size for a Base58Check address string (34 + NUL).</div><div class="ttdef"><b>Definition</b> <a href="CW__Tron_8h_source.html#l00054">CW_Tron.h:54</a></div></div>
 <div class="ttc" id="aCW__Tron_8h_html_afd7a7fe7c7fe7f553ebdc644373f7b01"><div class="ttname"><a href="CW__Tron_8h.html#afd7a7fe7c7fe7f553ebdc644373f7b01">CW_TRON_PATH_LENGTH</a></div><div class="ttdeci">#define CW_TRON_PATH_LENGTH</div><div class="ttdoc">Length of the wire-format TRON BIP44 derivation path in bytes.</div><div class="ttdef"><b>Definition</b> <a href="CW__Tron_8h_source.html#l00042">CW_Tron.h:42</a></div></div>
 <div class="ttc" id="aclassCW__CryptoProvider_html"><div class="ttname"><a href="classCW__CryptoProvider.html">CW_CryptoProvider</a></div><div class="ttdoc">Abstract interface for cryptographic operations used by CW_SecureChannel.</div><div class="ttdef"><b>Definition</b> <a href="CW__CryptoProvider_8h_source.html#l00045">CW_CryptoProvider.h:45</a></div></div>
+<div class="ttc" id="aclassCW__CryptoProvider_html_a651c5581b03ab0227f591ade247ea753"><div class="ttname"><a href="classCW__CryptoProvider.html#a651c5581b03ab0227f591ade247ea753">CW_CryptoProvider::sha512</a></div><div class="ttdeci">virtual bool sha512(const uint8_t *data, size_t len, uint8_t *out)=0</div><div class="ttdoc">Compute SHA-512 over a contiguous data buffer.</div></div>
+<div class="ttc" id="aclassCW__CryptoProvider_html_a756db119bc97e5e36e7b24d260e4fab4"><div class="ttname"><a href="classCW__CryptoProvider.html#a756db119bc97e5e36e7b24d260e4fab4">CW_CryptoProvider::ecdsaVerify</a></div><div class="ttdeci">virtual bool ecdsaVerify(const uint8_t *pubKey64, const uint8_t *hash, size_t hashLen, const uint8_t *sig, CW_Curve curve)=0</div><div class="ttdoc">Verify an ECDSA signature (raw r||s, 64 bytes) against a message hash.</div></div>
+<div class="ttc" id="aclassCW__CryptoProvider_html_a7977a12d897f47a8d3652c063ae6f056"><div class="ttname"><a href="classCW__CryptoProvider.html#a7977a12d897f47a8d3652c063ae6f056">CW_CryptoProvider::random</a></div><div class="ttdeci">virtual bool random(uint8_t *dest, unsigned size)=0</div><div class="ttdoc">Fill a buffer with cryptographically random bytes.</div></div>
+<div class="ttc" id="aclassCW__CryptoProvider_html_a99a02c96ff6c90be6f225e7a4d25042b"><div class="ttname"><a href="classCW__CryptoProvider.html#a99a02c96ff6c90be6f225e7a4d25042b">CW_CryptoProvider::aesCbcDecrypt</a></div><div class="ttdeci">virtual uint16_t aesCbcDecrypt(uint8_t *in, uint16_t len, uint8_t *out, const uint8_t *key, uint8_t keyLen, uint8_t *iv, bool bitPadding)=0</div><div class="ttdoc">AES-CBC decrypt.</div></div>
+<div class="ttc" id="aclassCW__CryptoProvider_html_aae68c4a93ee9045c5250b58744326cfd"><div class="ttname"><a href="classCW__CryptoProvider.html#aae68c4a93ee9045c5250b58744326cfd">CW_CryptoProvider::ecdh</a></div><div class="ttdeci">virtual bool ecdh(const uint8_t *pubKey, const uint8_t *privKey, uint8_t *secret, CW_Curve curve)=0</div><div class="ttdoc">ECDH shared secret computation.</div></div>
 <div class="ttc" id="aclassCW__CryptoProvider_html_ab4a15aeabc457d53b07dcd9a9966bd02"><div class="ttname"><a href="classCW__CryptoProvider.html#ab4a15aeabc457d53b07dcd9a9966bd02">CW_CryptoProvider::sha256</a></div><div class="ttdeci">virtual bool sha256(const uint8_t *data, size_t len, uint8_t *out)=0</div><div class="ttdoc">Compute SHA-256 over a contiguous data buffer.</div></div>
-<div class="ttc" id="aclassCW__Tron_html_a186051765fe17b0b1526bb5f2d7d7477"><div class="ttname"><a href="classCW__Tron.html#a186051765fe17b0b1526bb5f2d7d7477">CW_Tron::addressFromPublicKey</a></div><div class="ttdeci">static bool addressFromPublicKey(const uint8_t *publicKey64, CW_CryptoProvider &amp;crypto, char *out, size_t outSize)</div><div class="ttdoc">Derive the Base58Check TRON address from an uncompressed public key.</div><div class="ttdef"><b>Definition</b> <a href="#l00316">CW_Tron.cpp:316</a></div></div>
-<div class="ttc" id="aclassCW__Tron_html_a22962531930f783f3f3842b62abbcb14"><div class="ttname"><a href="classCW__Tron.html#a22962531930f783f3f3842b62abbcb14">CW_Tron::decodeAddress</a></div><div class="ttdeci">static bool decodeAddress(const char *address, CW_CryptoProvider &amp;crypto, uint8_t *out)</div><div class="ttdoc">Decode and validate a Base58Check TRON address.</div><div class="ttdef"><b>Definition</b> <a href="#l00325">CW_Tron.cpp:325</a></div></div>
+<div class="ttc" id="aclassCW__CryptoProvider_html_ac2860bd7987aac5010bf1b38373e536a"><div class="ttname"><a href="classCW__CryptoProvider.html#ac2860bd7987aac5010bf1b38373e536a">CW_CryptoProvider::aesCbcEncrypt</a></div><div class="ttdeci">virtual uint16_t aesCbcEncrypt(const uint8_t *in, uint16_t len, uint8_t *out, const uint8_t *key, uint8_t keyLen, uint8_t *iv, bool bitPadding)=0</div><div class="ttdoc">AES-CBC encrypt.</div></div>
+<div class="ttc" id="aclassCW__CryptoProvider_html_adb0cb9fc0ee8264d09832d8992bae48c"><div class="ttname"><a href="classCW__CryptoProvider.html#adb0cb9fc0ee8264d09832d8992bae48c">CW_CryptoProvider::makeKey</a></div><div class="ttdeci">virtual bool makeKey(uint8_t *pubKey, uint8_t *privKey, CW_Curve curve)=0</div><div class="ttdoc">Generate a new EC key pair.</div></div>
+<div class="ttc" id="aclassCW__Tron_html_a186051765fe17b0b1526bb5f2d7d7477"><div class="ttname"><a href="classCW__Tron.html#a186051765fe17b0b1526bb5f2d7d7477">CW_Tron::addressFromPublicKey</a></div><div class="ttdeci">static bool addressFromPublicKey(const uint8_t *publicKey64, CW_CryptoProvider &amp;crypto, char *out, size_t outSize)</div><div class="ttdoc">Derive the Base58Check TRON address from an uncompressed public key.</div><div class="ttdef"><b>Definition</b> <a href="#l00319">CW_Tron.cpp:319</a></div></div>
+<div class="ttc" id="aclassCW__Tron_html_a22962531930f783f3f3842b62abbcb14"><div class="ttname"><a href="classCW__Tron.html#a22962531930f783f3f3842b62abbcb14">CW_Tron::decodeAddress</a></div><div class="ttdeci">static bool decodeAddress(const char *address, CW_CryptoProvider &amp;crypto, uint8_t *out)</div><div class="ttdoc">Decode and validate a Base58Check TRON address.</div><div class="ttdef"><b>Definition</b> <a href="#l00328">CW_Tron.cpp:328</a></div></div>
 <div class="ttc" id="aclassCW__Tron_html_a3a62e038f512742391e71de3d73d9897"><div class="ttname"><a href="classCW__Tron.html#a3a62e038f512742391e71de3d73d9897">CW_Tron::keccak256</a></div><div class="ttdeci">static bool keccak256(const uint8_t *data, size_t len, uint8_t *out)</div><div class="ttdoc">Compute Keccak-256 (the pre-standard padding, as used by Ethereum and TRON — not SHA3-256).</div><div class="ttdef"><b>Definition</b> <a href="#l00157">CW_Tron.cpp:157</a></div></div>
-<div class="ttc" id="aclassCW__Tron_html_a9a70cde3a3b000c99e836b89efa353b2"><div class="ttname"><a href="classCW__Tron.html#a9a70cde3a3b000c99e836b89efa353b2">CW_Tron::addressBytesFromPublicKey</a></div><div class="ttdeci">static bool addressBytesFromPublicKey(const uint8_t *publicKey64, uint8_t *out)</div><div class="ttdoc">Derive the raw 21-byte TRON address from an uncompressed public key.</div><div class="ttdef"><b>Definition</b> <a href="#l00281">CW_Tron.cpp:281</a></div></div>
-<div class="ttc" id="aclassCW__Tron_html_ab7df0ef41ab92e059ac170d24b45f213"><div class="ttname"><a href="classCW__Tron.html#ab7df0ef41ab92e059ac170d24b45f213">CW_Tron::encodeAddress</a></div><div class="ttdeci">static bool encodeAddress(const uint8_t *addressBytes, CW_CryptoProvider &amp;crypto, char *out, size_t outSize)</div><div class="ttdoc">Base58Check-encode a raw 21-byte TRON address.</div><div class="ttdef"><b>Definition</b> <a href="#l00297">CW_Tron.cpp:297</a></div></div>
+<div class="ttc" id="aclassCW__Tron_html_ab4659db24ce2c058fde50293a7a84ab8"><div class="ttname"><a href="classCW__Tron.html#ab4659db24ce2c058fde50293a7a84ab8">CW_Tron::addressBytesFromPublicKey</a></div><div class="ttdeci">static bool addressBytesFromPublicKey(const uint8_t *publicKey64, size_t publicKeyLen, uint8_t *out)</div><div class="ttdoc">Derive the raw 21-byte TRON address from an uncompressed public key.</div><div class="ttdef"><b>Definition</b> <a href="#l00281">CW_Tron.cpp:281</a></div></div>
+<div class="ttc" id="aclassCW__Tron_html_ab7df0ef41ab92e059ac170d24b45f213"><div class="ttname"><a href="classCW__Tron.html#ab7df0ef41ab92e059ac170d24b45f213">CW_Tron::encodeAddress</a></div><div class="ttdeci">static bool encodeAddress(const uint8_t *addressBytes, CW_CryptoProvider &amp;crypto, char *out, size_t outSize)</div><div class="ttdoc">Base58Check-encode a raw 21-byte TRON address.</div><div class="ttdef"><b>Definition</b> <a href="#l00300">CW_Tron.cpp:300</a></div></div>
 <div class="ttc" id="aclassCW__Utils_html_a588c6e8f57ce80d05bd8da87241afd26"><div class="ttname"><a href="classCW__Utils.html#a588c6e8f57ce80d05bd8da87241afd26">CW_Utils::secure_compare</a></div><div class="ttdeci">static bool secure_compare(const uint8_t *a, const uint8_t *b, size_t len)</div><div class="ttdoc">Constant-time buffer comparison, resistant to timing side-channel attacks.</div><div class="ttdef"><b>Definition</b> <a href="CW__Utils_8cpp_source.html#l00022">CW_Utils.cpp:22</a></div></div>
 <div class="ttc" id="agroup__util_html_ga09831fe4c10d51fd7c8d4b621159841c"><div class="ttname"><a href="group__util.html#ga09831fe4c10d51fd7c8d4b621159841c">CW_TRON_DERIVE_PATH</a></div><div class="ttdeci">const uint8_t CW_TRON_DERIVE_PATH[CW_TRON_PATH_LENGTH]</div><div class="ttdoc">BIP44 derivation path for TRON: m/44&#39;/195&#39;/0&#39;/0/0.</div><div class="ttdef"><b>Definition</b> <a href="#l00031">CW_Tron.cpp:31</a></div></div>
-<div class="ttc" id="atest__pr28_8cpp_html_a840291bc02cba5474a4cb46a9b9566fe"><div class="ttname"><a href="test__pr28_8cpp.html#a840291bc02cba5474a4cb46a9b9566fe">main</a></div><div class="ttdeci">int main(void)</div><div class="ttdef"><b>Definition</b> <a href="test__pr28_8cpp_source.html#l00346">test_pr28.cpp:346</a></div></div>
+<div class="ttc" id="agroup__util_html_ga158c7b96043aa1683f003e9c17d9cf0d"><div class="ttname"><a href="group__util.html#ga158c7b96043aa1683f003e9c17d9cf0d">CW_Curve</a></div><div class="ttdeci">CW_Curve</div><div class="ttdoc">Portable curve identifier used throughout the SDK.</div><div class="ttdef"><b>Definition</b> <a href="CW__Defs_8h_source.html#l00186">CW_Defs.h:186</a></div></div>
+<div class="ttc" id="atest__host_8cpp_html_a840291bc02cba5474a4cb46a9b9566fe"><div class="ttname"><a href="test__host_8cpp.html#a840291bc02cba5474a4cb46a9b9566fe">main</a></div><div class="ttdeci">int main(void)</div><div class="ttdef"><b>Definition</b> <a href="test__host_8cpp_source.html#l00747">test_host.cpp:747</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

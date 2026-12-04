@@ -153,7 +153,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="CW__CryptoProvider_8h_source.html#l00146">146</a> of file <a class="el" href="CW__CryptoProvider_8h_source.html">CW_CryptoProvider.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CW__CryptoProvider_8h_source.html#l00158">158</a> of file <a class="el" href="CW__CryptoProvider_8h_source.html">CW_CryptoProvider.h</a>.</p>
 
 </div>
 </div>
@@ -223,7 +223,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Length of the plaintext written to <code class="param">out</code>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Length of the plaintext written to <code class="param">out</code>, 0 on failure or bad padding. </dd></dl>
 
 <p>Implemented in <a class="el" href="classFakeCrypto.html#a7acedc1e056e1e9f80dcf5ef30809ef5">FakeCrypto</a>.</p>
 
@@ -294,7 +294,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Length of the ciphertext written to <code class="param">out</code>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Length of the ciphertext written to <code class="param">out</code>, 0 on failure. </dd></dl>
 
 <p>Implemented in <a class="el" href="classFakeCrypto.html#ab0bee3e6d4e6c8e8424520095e554274">FakeCrypto</a>.</p>
 
@@ -406,7 +406,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the signature is valid, false otherwise. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the signature is valid, false otherwise. MUST be false when r or s is outside [1, n-1]. </dd></dl>
 
 <p>Implemented in <a class="el" href="classFakeCrypto.html#a5e70346fd2dfe6c9602c47d6fc74562b">FakeCrypto</a>.</p>
 

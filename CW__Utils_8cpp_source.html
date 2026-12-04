@@ -131,14 +131,17 @@ $(function(){initNavTree('CW__Utils_8cpp_source.html','',''); });
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                                 <span class="keyword">const</span> uint8_t* src, <span class="keywordtype">size_t</span> count) {</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">bool</span> ret = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> ((dst != NULL) &amp;&amp; (src != NULL) &amp;&amp; (count &gt; 0U) &amp;&amp; (count &lt;= dstSize)) {</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordtype">bool</span> overlap = (dst &lt; (src + count)) &amp;&amp; (src &lt; (dst + dstSize));</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">if</span> (!overlap) {</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            memcpy(dst, src, count);</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            ret = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        }</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="comment">/* Integer compare: &lt; on pointers to unrelated objects is unspecified. */</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keyword">const</span> uintptr_t d = <span class="keyword">reinterpret_cast&lt;</span>uintptr_t<span class="keyword">&gt;</span>(dst);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keyword">const</span> uintptr_t s = <span class="keyword">reinterpret_cast&lt;</span>uintptr_t<span class="keyword">&gt;</span>(src);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordtype">bool</span> overlap = (d &lt; (s + count)) &amp;&amp; (s &lt; (d + dstSize));</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">if</span> (!overlap) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            memcpy(dst, src, count);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            ret = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
 </div>
 <div class="ttc" id="aCW__Utils_8h_html"><div class="ttname"><a href="CW__Utils_8h.html">CW_Utils.h</a></div><div class="ttdoc">Platform-independent security and memory utilities.</div></div>
 <div class="ttc" id="aclassCW__Utils_html_a06e3f240779c58e3cfdd0f1b97dc0ed6"><div class="ttname"><a href="classCW__Utils.html#a06e3f240779c58e3cfdd0f1b97dc0ed6">CW_Utils::safe_memcpy</a></div><div class="ttdeci">static bool safe_memcpy(uint8_t *dst, size_t dstSize, const uint8_t *src, size_t count)</div><div class="ttdoc">Safe memcpy — validates pointers, sizes, and checks for overlap.</div><div class="ttdef"><b>Definition</b> <a href="#l00050">CW_Utils.cpp:50</a></div></div>

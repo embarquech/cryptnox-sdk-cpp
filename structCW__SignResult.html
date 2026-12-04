@@ -108,6 +108,7 @@ Public Member Functions</h2></td></tr>
 Public Attributes</h2></td></tr>
 <tr class="memitem:aefde572eb2e1e8778f602f46858c090f" id="r_aefde572eb2e1e8778f602f46858c090f"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefde572eb2e1e8778f602f46858c090f">signature</a> [<a class="el" href="CW__Defs_8h.html#a0e37cc7186bb38a7f2a248ba98f9d4c2">CW_RAW_SIGNATURE_SIZE</a>] {}</td></tr>
 <tr class="memitem:a75988aa74d72c0d8923e8b30765f251c" id="r_a75988aa74d72c0d8923e8b30765f251c"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75988aa74d72c0d8923e8b30765f251c">errorCode</a> {}</td></tr>
+<tr class="memitem:aad48303503b033ace8124728f32d9f04" id="r_aad48303503b033ace8124728f32d9f04"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad48303503b033ace8124728f32d9f04">cardSw</a> {}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Result of <a class="el" href="classCryptnoxWallet.html#a539f73749cce012f4a973840c76d1275">CryptnoxWallet::sign</a>. </p>
@@ -140,13 +141,32 @@ Public Attributes</h2></td></tr>
 
 <p>Construct a default-failure result. </p>
 
-<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00117">117</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00118">118</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
 <p class="reference">References <a class="el" href="CW__Defs_8h_source.html#l00081">CW_NOK</a>, and <a class="el" href="CryptnoxWallet_8h_source.html#l00114">errorCode</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="aad48303503b033ace8124728f32d9f04" name="aad48303503b033ace8124728f32d9f04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad48303503b033ace8124728f32d9f04">&#9670;&#160;</a></span>cardSw</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t CW_SignResult::cardSw {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Card status word once the SIGN APDU was sent (0x9000 on success, 0x63Cx on a wrong PIN with x tries left), 0 if none was received. A non-9000 SW is unauthenticated: see <a class="el" href="classCW__SecureChannel.html#aa7f70c7b9ae7ed1edb5fbfea65fd0b1c">CW_SecureChannel::lastCardSw</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00115">115</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00650">check_sign_results()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">CryptnoxWallet::sendSignApdu()</a>.</p>
+
+</div>
+</div>
 <a id="a75988aa74d72c0d8923e8b30765f251c" name="a75988aa74d72c0d8923e8b30765f251c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a75988aa74d72c0d8923e8b30765f251c">&#9670;&#160;</a></span>errorCode</h2>
 
@@ -162,7 +182,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00114">114</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8h_source.html#l00117">CW_SignResult()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00694">CryptnoxWallet::extractRawSignature()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00667">CryptnoxWallet::sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">CryptnoxWallet::sign()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00557">CryptnoxWallet::validateSignRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00603">check_sign_requests()</a>, <a class="el" href="test__host_8cpp_source.html#l00650">check_sign_results()</a>, <a class="el" href="CryptnoxWallet_8h_source.html#l00118">CW_SignResult()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00764">CryptnoxWallet::extractRawSignature()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00730">CryptnoxWallet::sendSignApdu()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">CryptnoxWallet::sign()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00599">CryptnoxWallet::validateSignRequest()</a>.</p>
 
 </div>
 </div>
@@ -181,7 +201,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="CryptnoxWallet_8h_source.html#l00113">113</a> of file <a class="el" href="CryptnoxWallet_8h_source.html">CryptnoxWallet.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="CryptnoxWallet_8cpp_source.html#l00694">CryptnoxWallet::extractRawSignature()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00384">CryptnoxWallet::sign()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__host_8cpp_source.html#l00650">check_sign_results()</a>, <a class="el" href="CryptnoxWallet_8cpp_source.html#l00764">CryptnoxWallet::extractRawSignature()</a>, and <a class="el" href="CryptnoxWallet_8cpp_source.html#l00444">CryptnoxWallet::sign()</a>.</p>
 
 </div>
 </div>

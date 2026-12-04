@@ -17,5 +17,6 @@ var annotated_dup =
     [ "FakeNfc", "classFakeNfc.html", "classFakeNfc" ],
     [ "NullLogger", "classNullLogger.html", "classNullLogger" ],
     [ "NullPlatform", "classNullPlatform.html", "classNullPlatform" ],
-    [ "Rig", "structRig.html", "structRig" ]
+    [ "Rig", "structRig.html", "structRig" ],
+    [ "WalletRig", "structWalletRig.html", "structWalletRig" ]
 ];
