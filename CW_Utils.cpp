@@ -51,10 +51,16 @@ bool CW_Utils::safe_memcpy(uint8_t* dst, size_t dstSize,
                                  const uint8_t* src, size_t count) {
     bool ret = false;
     if ((dst != NULL) && (src != NULL) && (count > 0U) && (count <= dstSize)) {
-        /* Integer compare: < on pointers to unrelated objects is unspecified. */
+        /* Integer compare: < on pointers to unrelated objects is unspecified.
+         * Subtract, so a high address cannot wrap the overlap test (CPP-06). */
         const uintptr_t d = reinterpret_cast<uintptr_t>(dst);
         const uintptr_t s = reinterpret_cast<uintptr_t>(src);
-        bool overlap = (d < (s + count)) && (s < (d + dstSize));
+        bool overlap = false;
+        if (d >= s) {
+            overlap = ((d - s) < count);
+        } else {
+            overlap = ((s - d) < dstSize);
+        }
         if (!overlap) {
             memcpy(dst, src, count);
             ret = true;

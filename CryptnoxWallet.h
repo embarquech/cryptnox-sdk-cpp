@@ -267,8 +267,8 @@ public:
      * @param[in]     pinLength Length of the PIN (must be in
      *                          [@ref CW_MIN_PIN_LENGTH, @ref CW_MAX_PIN_LENGTH]).
      * @return true if the card accepted the PIN, false on wrong PIN, closed
-     *         or invalid session, length out of range, or transport / MAC
-     *         failure.
+     *         or invalid session, length out of range, a non-digit byte, or
+     *         transport / MAC failure.
      *
      * @warning Each failed attempt decrements the card's PIN counter. Treat
      *          a false return as "wrong PIN" only after confirming session
@@ -432,7 +432,8 @@ public:
      * @param[out] s         Buffer for s (at least 33 bytes).
      * @param[out] sLength   Actual s length written.
      * @return true on success, false on malformed DER: a missing tag or length
-     *         byte, an empty or over-long INTEGER, a 33-byte INTEGER without
+     *         byte, a long-form or mismatched SEQUENCE length, trailing bytes,
+     *         an empty or over-long INTEGER, a 33-byte INTEGER without
      *         the 0x00 pad, or r / s equal to 0.
      */
     static bool parseDerSignature(const uint8_t* der, uint8_t derLength,
