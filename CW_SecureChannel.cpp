@@ -247,33 +247,33 @@ bool CW_SecureChannel::getCardCertificate(uint8_t* cardCertificate, uint8_t& car
 }
 
 bool CW_SecureChannel::extractCardEphemeralKey(const uint8_t* cardCertificate,
+                                               uint8_t cardCertLen,
                                                uint8_t* cardEphemeralPubKey,
                                                uint8_t* fullEphemeralPubKey65) {
     bool ret = false;
+    const uint8_t keyStart = 1U + 8U; /* skip 'C' and nonce */
+    const uint8_t fullKeyLength = 65U;
+    const uint8_t keyEnd = static_cast<uint8_t>(keyStart + fullKeyLength);
 
-    if ((cardCertificate == NULL) || (cardEphemeralPubKey == NULL)) {
+    if ((cardCertificate == NULL) || (cardEphemeralPubKey == NULL) ||
+        (cardCertLen < keyEnd)) {
+        ret = false;
+    }
+    else if (cardCertificate[keyStart] != 0x04U) {
+        /* Reject any key that is not an uncompressed point (0x04 prefix). */
         ret = false;
     }
     else {
-        const uint8_t keyStart = 1U + 8U; /* skip 'C' and nonce */
-        const uint8_t fullKeyLength = 65U;
-
-        /* Reject any key that is not an uncompressed point (0x04 prefix). */
-        if (cardCertificate[keyStart] != 0x04U) {
-            ret = false;
-        }
-        else {
-            for (uint8_t i = 0U; i < fullKeyLength; i++) {
-                uint8_t b = cardCertificate[keyStart + i];
-                if (fullEphemeralPubKey65 != NULL) {
-                    fullEphemeralPubKey65[i] = b;
-                }
-                if (i > 0U) {
-                    cardEphemeralPubKey[i - 1U] = b;
-                }
+        for (uint8_t i = 0U; i < fullKeyLength; i++) {
+            uint8_t b = cardCertificate[static_cast<uint8_t>(keyStart + i)];
+            if (fullEphemeralPubKey65 != NULL) {
+                fullEphemeralPubKey65[i] = b;
             }
-            ret = true;
+            if (i > 0U) {
+                cardEphemeralPubKey[static_cast<uint8_t>(i - 1U)] = b;
+            }
         }
+        ret = true;
     }
 
     return ret;

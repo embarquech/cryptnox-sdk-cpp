@@ -24,6 +24,20 @@ static bool cwIsEd25519(uint8_t keyType) {
     return (keyType & 0xF0U) == 0x20U;
 }
 
+/* True when every PIN byte is an ASCII digit. */
+static bool cwPinIsDigits(const uint8_t* pin, uint8_t pinLength) {
+    bool digits = (pin != NULL);
+    if (digits) {
+        for (uint8_t i = 0U; i < pinLength; i++) {
+            if ((pin[i] < static_cast<uint8_t>('0')) ||
+                (pin[i] > static_cast<uint8_t>('9'))) {
+                digits = false;
+            }
+        }
+    }
+    return digits;
+}
+
 /* PIN length: bytes up to the first 0x00, at most CW_MAX_PIN_LENGTH. */
 static uint8_t cwPinLength(const CW_SignRequest& request) {
     uint8_t pinLength = 0U;
@@ -228,7 +242,9 @@ bool CryptnoxWallet::establishSecureChannel(CW_SecureSession& session) {
                     _logger.println(F("). Aborting."));
 #endif
                 } else {
-                    if (_secure.extractCardEphemeralKey(cardCertificate, cardEphemeralPubKey)) {
+                    if (_secure.extractCardEphemeralKey(cardCertificate,
+                                                        cardCertificateLength,
+                                                        cardEphemeralPubKey)) {
                         if (_secure.openSecureChannel(openSecureChannelSalt, clientPublicKey,
                                                       clientPrivateKey, sessionCurve)) {
                             if (_secure.mutuallyAuthenticate(session, openSecureChannelSalt,
@@ -346,7 +362,8 @@ bool CryptnoxWallet::verifyPin(CW_SecureSession& session, const uint8_t* pin, ui
         _logger.println(F("Error: Secure channel not open. Cannot verify PIN."));
 #endif
     }
-    else if ((pin == NULL) || (pinLength < CW_MIN_PIN_LENGTH) || (pinLength > CW_MAX_PIN_LENGTH)) {
+    else if ((pin == NULL) || (pinLength < CW_MIN_PIN_LENGTH) ||
+             (pinLength > CW_MAX_PIN_LENGTH) || !cwPinIsDigits(pin, pinLength)) {
 #if CW_DEBUG_LOGGING
         _logger.println(F("Error: Invalid PIN (must be 4-9 digits)."));
 #endif
@@ -571,10 +588,13 @@ bool CryptnoxWallet::parseDerSignature(const uint8_t* der, uint8_t derLength,
     bool ret = false;
 
     if ((der != NULL) && (derLength >= 8U) && (r != NULL) && (s != NULL) &&
-        (der[0] == CW_DER_TAG_SEQUENCE)) {
+        (der[0] == CW_DER_TAG_SEQUENCE) &&
+        ((der[1] & 0x80U) == 0U) &&
+        (der[1] == static_cast<uint8_t>(derLength - 2U))) {
         uint8_t pos = 2U;
         ret = cwDerReadInt(der, derLength, pos, r, rLength) &&
-              cwDerReadInt(der, derLength, pos, s, sLength);
+              cwDerReadInt(der, derLength, pos, s, sLength) &&
+              (pos == derLength);
     }
 
     return ret;
@@ -667,10 +687,7 @@ bool CryptnoxWallet::validateSignRequest(const CW_SignRequest& request, CW_SignR
 
         if (!request.pinLessMode) {
             uint8_t pinLength = cwPinLength(request);
-            bool digits = true;
-            for (uint8_t i = 0U; i < pinLength; i++) {
-                if ((request.pin[i] < (uint8_t)'0') || (request.pin[i] > (uint8_t)'9')) { digits = false; }
-            }
+            const bool digits = cwPinIsDigits(request.pin, pinLength);
             if (((pinLength > 0U) && (pinLength < CW_MIN_PIN_LENGTH)) || !digits) {
 #if CW_DEBUG_LOGGING
                 _logger.println(F("Error: PIN must be 4-9 ASCII digits."));
