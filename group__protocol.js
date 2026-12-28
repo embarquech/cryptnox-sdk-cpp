@@ -9,7 +9,7 @@ var group__protocol =
       [ "appletMajor", "classCW__SecureChannel.html#aa38ee09005d2659c089cd94f43922a37", null ],
       [ "begin", "classCW__SecureChannel.html#a4b42cf292b004dd3983bb3ef0732ec10", null ],
       [ "checkStatusWord", "classCW__SecureChannel.html#a6519c02590facc1346b1a84882ddfd04", null ],
-      [ "extractCardEphemeralKey", "classCW__SecureChannel.html#aa8ec1e3ccb023a4fef012675d7fe9388", null ],
+      [ "extractCardEphemeralKey", "classCW__SecureChannel.html#ae81c8c9ac469e42f829b83b3b786f4af", null ],
       [ "getCardCertificate", "classCW__SecureChannel.html#a72983a22674a33744054095eb7e9d3f9", null ],
       [ "getManufacturerCertificate", "classCW__SecureChannel.html#af4e64bd9c3acd51472c5e4cd5fccb1f2", null ],
       [ "inListPassiveTarget", "classCW__SecureChannel.html#a2771258b760d6b1f4b4ba1bd56efa282", null ],

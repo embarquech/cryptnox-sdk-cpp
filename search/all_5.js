@@ -8,6 +8,6 @@ var searchData=
   ['errorcode_5',['errorCode',['../structCW__SignResult.html#a75988aa74d72c0d8923e8b30765f251c',1,'CW_SignResult']]],
   ['establishsecurechannel_6',['establishSecureChannel',['../classCryptnoxWallet.html#a8584e36b3c8c088ad1ee18358246262e',1,'CryptnoxWallet']]],
   ['eth_5faddress_5fbytes_7',['ETH_ADDRESS_BYTES',['../CW__Tron_8cpp.html#af5fbbd959fa4e080fec64c1dc26973a8',1,'CW_Tron.cpp']]],
-  ['extractcardephemeralkey_8',['extractCardEphemeralKey',['../classCW__SecureChannel.html#aa8ec1e3ccb023a4fef012675d7fe9388',1,'CW_SecureChannel']]],
+  ['extractcardephemeralkey_8',['extractCardEphemeralKey',['../classCW__SecureChannel.html#ae81c8c9ac469e42f829b83b3b786f4af',1,'CW_SecureChannel']]],
   ['extractrawsignature_9',['extractRawSignature',['../classCryptnoxWallet.html#a6a683e324d4e03eda442248a5a0d4fd0',1,'CryptnoxWallet']]]
 ];
