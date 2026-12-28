@@ -566,6 +566,8 @@ static void check_parsers(void) {   /* M4, L6 */
     const uint8_t nonMin[] = { 0x30U, 0x07U, 0x02U, 0x02U, 0x00U, 0x05U, 0x02U, 0x01U, 0x07U };  /* superfluous 0x00 */
     const uint8_t negative[] = { 0x30U, 0x06U, 0x02U, 0x01U, 0x85U, 0x02U, 0x01U, 0x07U };       /* sign bit set */
     const uint8_t trailing[] = { 0x30U, 0x07U, 0x02U, 0x01U, 0x05U, 0x02U, 0x01U, 0x07U, 0xEEU };
+    const uint8_t badSeqLen[] = { 0x30U, 0x05U, 0x02U, 0x01U, 0x05U, 0x02U, 0x01U, 0x07U }; /* der[1] too small */
+    const uint8_t longForm[] = { 0x30U, 0x81U, 0x06U, 0x02U, 0x01U, 0x05U, 0x02U, 0x01U, 0x07U };
 
     const uint8_t* bad[] = { zero, sZero, empty, long33, noSLen, nonMin, negative, trailing };
     const uint8_t badLen[] = { sizeof(zero), sizeof(sZero), sizeof(empty), sizeof(long33),
@@ -574,10 +576,39 @@ static void check_parsers(void) {   /* M4, L6 */
         memset(raw, 0xAAU, sizeof(raw));
         CHECK(!CW_SecureChannel::parseDerSigToRaw(bad[i], badLen[i], raw));
         CHECK(raw[0] == 0U);   /* zeroed on failure */
-    }
-    for (uint8_t i = 0U; i < 7U; i++) {   /* the public parser does not police the SEQUENCE end */
         CHECK(!CryptnoxWallet::parseDerSignature(bad[i], badLen[i], r, rl, s, sl));
     }
+    CHECK(!CryptnoxWallet::parseDerSignature(badSeqLen, sizeof(badSeqLen), r, rl, s, sl));
+    CHECK(!CryptnoxWallet::parseDerSignature(longForm, sizeof(longForm), r, rl, s, sl));
+}
+
+static void check_extract_ephemeral_key(void) {   /* CPP-03 */
+    uint8_t cert[74] = { 0U };
+    uint8_t pub[64] = { 0U };
+    uint8_t full[65] = { 0U };
+    cert[0] = 0x43U;
+    cert[9] = 0x04U;
+    for (uint8_t i = 1U; i < 65U; i++) {
+        cert[9U + i] = i;
+    }
+    CHECK(CW_SecureChannel::extractCardEphemeralKey(cert, sizeof(cert), pub, full));
+    CHECK((full[0] == 0x04U) && (pub[0] == 1U) && (pub[63] == 64U));
+    CHECK(!CW_SecureChannel::extractCardEphemeralKey(cert, 73U, pub, full));
+    CHECK(!CW_SecureChannel::extractCardEphemeralKey(NULL, sizeof(cert), pub, NULL));
+}
+
+static void check_verify_pin_digits(void) {   /* CPP-04 */
+    WalletRig w;
+    const uint8_t digits[] = { '1', '2', '3', '4' };
+    const uint8_t letters[] = { '1', '2', 'a', '4' };
+    w.nfc.sendOk = true;
+    w.nfc.resp[0] = 0x90U;
+    w.nfc.resp[1] = 0x00U;
+    w.nfc.respLen = 2U;
+    CHECK(!w.wallet.verifyPin(w.s, letters, 4U));
+    CHECK(w.nfc.sent == 0U);
+    (void)w.wallet.verifyPin(w.s, digits, 4U);
+    CHECK(w.nfc.sent == 1U);
 }
 
 static void check_transport_overreport(void) {   /* M3 */
@@ -759,6 +790,8 @@ int main(void) {
     check_last_card_sw();
     check_mutual_auth_ecdh_failure();
     check_safe_memcpy();
+    check_extract_ephemeral_key();
+    check_verify_pin_digits();
     printf("test_host: OK\n");
     return 0;
 }

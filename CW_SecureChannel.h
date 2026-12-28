@@ -147,11 +147,13 @@ public:
      * @brief Extract the card's ephemeral EC P-256 public key from a certificate.
      *
      * @param[in]  cardCertificate      Raw certificate bytes.
+     * @param[in]  cardCertLen          Length of @p cardCertificate.
      * @param[out] cardEphemeralPubKey  64-byte key (X||Y, no 0x04 prefix) for ECDH.
      * @param[out] fullEphemeralPubKey65 Optional 65-byte key including 0x04 prefix.
      * @return true on success, false otherwise.
      */
     static bool extractCardEphemeralKey(const uint8_t* cardCertificate,
+                                        uint8_t cardCertLen,
                                         uint8_t* cardEphemeralPubKey,
                                         uint8_t* fullEphemeralPubKey65 = NULL);
 
